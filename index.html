@@ -136,6 +136,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:760px){.mini-tl{grid-template-columns:repeat(2,1fr);row-gap:20px}}
 
 /* ---------- cards ---------- */
+.feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;min-width:0}
+.fcard:hover{border-color:var(--accent)}
+.fcard .info{padding:16px 18px 18px;display:grid;gap:8px}
+.fcard h3{font-family:var(--body);font-weight:700;font-size:17px;line-height:1.35}
+.fv b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(28px,3.4vw,40px);color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.fv span{font:12px var(--mono);color:var(--muted)}
+@media (max-width:860px){.feat3{grid-template-columns:1fr}.fcard{flex-direction:row}.fcard .cover{flex:0 0 42%}.fcard h3{font-size:15px}}
 .featured{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);text-decoration:none}
 .featured .info{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
 .featured h3{font-size:clamp(24px,3vw,34px)}
@@ -275,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <div class="stat"><b>15+</b><span>years in TV and digital production, since 2010</span></div>
           <div class="stat"><b>12</b><span>TV channels and production houses</span></div>
           <div class="stat"><b id="statWorks">70+</b><span>productions in this portfolio</span></div>
-          <div class="stat"><b>124K</b><span>views on one programme I produced</span></div>
+          <div class="stat"><b>759K</b><span>views on one programme I produced</span></div>
         </div>
         <p class="lead" style="margin-top:28px">Apple Certified Trainer in Final Cut Pro · Al Jazeera Media Training Center alumnus · Works in Arabic, French and English.</p>
       </div></div>
@@ -296,8 +304,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="slide"><div class="wrap">
         <div class="s-num">04 · FEATURED</div>
         <div style="display:grid;gap:16px">
-          <a class="featured" id="featuredVideo" href="https://www.youtube.com/watch?v=mMstNNqO7vs" target="_blank" rel="noopener"></a>
-          <a class="featured" id="featuredCard" href="https://www.youtube.com/watch?v=9dWPzUXUvcw" target="_blank" rel="noopener"></a>
+          <h2 style="margin-bottom:24px">Most watched <em>work.</em></h2>
+          <div class="feat3" id="feat3"></div>
         </div>
       </div></div>
 
@@ -434,7 +442,8 @@ const RAW = [
  ["7K0vWRJJVe0","poem","Ana La A'shaq Al‑Ru'asa","Poem by Mohamed Sghaier Ouled Ahmed, set to music.","3:07",239,2026],
  ["x6sMxI4SEIs","poem","Cease Your Blame","Abu Nuwas' wine poem over a jazzy bar rhythm.","4:32",76,2025],
  // video · TV
- ["mMstNNqO7vs","tv","Maahouch Podcast: Morisco Tunisia","Al Qatiba TV, episode 1. Shooting, editing and post‑production.","1:05:58",123858,2025],
+ ["nTpPZXjRWQo","tv","العدوان على إيران: هل نتجه نحو حرب عالمية ثالثة؟","Al Qatiba TV · long‑form interview with Safi Said. Production and post‑production.","2:59:34",759303,2026],
+ ["mMstNNqO7vs","tv","تونس الموريسكيّة: قصّة أكبر عمليّة توطين في تاريخ البلاد","Al Qatiba TV · Maahouch Podcast, episode 1. Production and post‑production.","1:05:58",123858,2025],
  ["WJ-_28V_AoQ","tv","Zitouna, Episode 26","Ramadan TV programme, 2009–2010 season (excerpt).","4:58",4075,2011],
  ["83ny3n9JKrY","tv","Shahia Tayba","Ramadan 2012 cooking show on Al Wataniya 1.","19:49",1373,2014],
  ["6d1t4H6Qdng","tv","Caméra Cachée","Hidden‑camera show with Raouf Kouka, Ramadan 2009.","4:23",772,2014],
@@ -554,7 +563,7 @@ const SKILLS = [
    ["2000–2004","English studies","Higher Institute of Languages, Tunisia"]]}
 ];
 const CAREER = [
- {y:"2025 – now", r:"Multimedia Producer & AI‑Driven Content Creator", t:"Al Qatiba Production, Tunisia", li:["Shooting for studio, outdoor and event productions, including multi‑camera","Editing for broadcast, digital and social platforms; graphics and motion design","Full production workflow, from pre‑production to delivery","AI video (Veo 3, Sora 2, Runway, Hailuo), AI images (Midjourney, Gemini, ChatGPT) and AI music (Suno)"], ids:["mMstNNqO7vs"]},
+ {y:"2025 – now", r:"Multimedia Producer & AI‑Driven Content Creator", t:"Al Qatiba Production, Tunisia", li:["Shooting for studio, outdoor and event productions, including multi‑camera","Editing for broadcast, digital and social platforms; graphics and motion design","Full production workflow, from pre‑production to delivery","AI video (Veo 3, Sora 2, Runway, Hailuo), AI images (Midjourney, Gemini, ChatGPT) and AI music (Suno)"], ids:["nTpPZXjRWQo","mMstNNqO7vs"]},
  {y:"2023 – 2025", r:"Post‑Production Trainer", t:"Libyan National TV, Libya", li:["Trained the post‑production department","Created news segments and interviews with journalists","Designed and directed promo campaigns for the channel"], ids:["FjxA03EBdbY","mK25Vm-X2jw","A6Anx8EEEc0"]},
  {y:"2023", r:"Senior Video Editor", t:"Elhiwar Ettounsi TV, Tunis", li:["Edited the documentary Unités Spéciales on Tunisia's police and army, shaping the story through editing, narration and music"], ids:["_b-Yy45NvKM"]},
  {y:"2023", r:"Music producer, as Mr.B", t:"Chillout Studio Lab", li:["Launched a music channel with house mixes, later cinematic scores, fusion and AI‑assisted covers","Yorgun Yıllarım passed 100,000 views in 2025"], ids:["2ZL3jqjBbxk","9dWPzUXUvcw","lKywBacc6-U"]},
@@ -624,14 +633,9 @@ let sx=null;track.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{pa
 track.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
 document.getElementById("bars").innerHTML = Array.from({length:24},(_,i)=>`<i style="--h:${40+Math.round(55*Math.abs(Math.sin(i*1.7)))}%;--d:${(i%7)*-.23}s"></i>`).join("");
 document.getElementById("statWorks").textContent = WORK.length;
-const F=byId["9dWPzUXUvcw"];
-document.getElementById("featuredCard").innerHTML = cover(F)+`<div class="info"><div class="eyebrow">Most played release</div><h3>${F.t}</h3>
-  <p>${F.d} A Turkish ballad that found an audience well beyond its home market.</p>
-  <div><div class="big-num">${F.v.toLocaleString("en-US")}</div><div style="font:12px var(--mono);color:var(--muted);margin-top:6px">YouTube views · ${F.len}</div></div></div>`;
-const FV=byId["mMstNNqO7vs"];
-document.getElementById("featuredVideo").innerHTML = cover(FV)+`<div class="info"><div class="eyebrow">Video highlight · Al Qatiba TV</div><h3>Maahouch Podcast: Morisco Tunisia</h3>
-  <p>An hour‑long episode on Tunisia's Morisco heritage. Shot, edited and finished in post at Al Qatiba Production.</p>
-  <div><div class="big-num">${FV.v.toLocaleString("en-US")}</div><div style="font:12px var(--mono);color:var(--muted);margin-top:6px">YouTube views · ${FV.len}</div></div></div>`;
+const FEAT=[["nTpPZXjRWQo","Video highlight · Al Qatiba TV"],["mMstNNqO7vs","Video highlight · Al Qatiba TV"],["9dWPzUXUvcw","Music highlight · Chillout Studio Lab"]];
+document.getElementById("feat3").innerHTML = FEAT.map(([id,lab])=>{const w=byId[id];return `<a class="fcard" href="${yt(id)}" target="_blank" rel="noopener">${cover(w)}
+  <div class="info"><div class="eyebrow">${lab}</div><h3 dir="auto">${esc(w.t)}</h3><div class="fv"><b>${w.v.toLocaleString("en-US")}</b><span>views · ${w.len}</span></div></div></a>`}).join("");
 go(0);
 
 /* ---------- portfolio ---------- */
