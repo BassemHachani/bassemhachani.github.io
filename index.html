@@ -8,14 +8,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Cairo:wght@400;600;700;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: studio-console site. Sticky nav with dropdowns; hash-routed views: home = slide deck, portfolio grid, services, skills, career timeline, contact. Dark-first. */
 :root{
   --bg:#15121d; --surface:#1f1a2b; --surface-2:#2a2339; --line:#3a3150;
   --fg:#f1ecf7; --muted:#a69cb8; --accent:#f3a83b; --accent-ink:#1b1305;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Unbounded","Cairo","Arial Black",system-ui,sans-serif;
+  --body:"Manrope","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --navh:64px;
   color-scheme:dark;
@@ -49,7 +49,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu > li > a:hover,.menu > li > a.on{color:var(--fg);background:var(--surface)}
 .menu > li > a.on{box-shadow:inset 0 0 0 1px var(--line)}
 .caret{width:10px;height:10px;opacity:.7}
-.sub{position:absolute;top:calc(100% + 6px);left:0;min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.sub{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
 .sub::before{content:"";position:absolute;inset:-10px 0 auto;height:10px}
 .menu > li:hover .sub,.menu > li:focus-within .sub{opacity:1;visibility:visible;transform:none}
 .sub a{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:9px;text-decoration:none;font-weight:500;color:var(--fg)}
@@ -64,7 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .burger{display:grid;place-items:center}
   .mobile:not([hidden]){display:block;position:fixed;inset:calc(var(--navh) + env(safe-area-inset-top,0px)) 0 0;z-index:19;background:var(--bg);overflow:auto;padding-block:16px 40px}
   .mobile a{display:block;text-decoration:none;padding:12px 0;font-family:var(--display);font-size:22px;font-weight:700;border-bottom:1px solid var(--line)}
-  .mobile .kids a{font-family:var(--body);font-size:15px;font-weight:500;padding:8px 0 8px 16px;border:0;color:var(--muted)}
+  .mobile .kids a{font-family:var(--body);font-size:15px;font-weight:500;padding-block:8px;padding-inline:16px 0;border:0;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){.sub{transition:none}}
 
@@ -81,12 +81,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 
 /* ---------- deck (home) ---------- */
-.deck{position:relative;height:calc(100svh - var(--navh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:560px;overflow:hidden}
+.deck{position:relative;height:calc(100svh - var(--navh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:560px;overflow:hidden;overflow:clip}
 .track{display:flex;height:100%;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
-.slide{flex:0 0 100%;height:100%;overflow:auto;display:flex;align-items:center}
+.slide{flex:0 0 100%;height:100%;overflow:auto;display:flex;align-items:safe center}
 .slide > .wrap{width:100%;padding-block:40px 96px}
-.slide h2{font-size:clamp(32px,5.4vw,72px);font-weight:900;letter-spacing:-.04em}
+.slide h2{font-size:clamp(32px,min(5.4vw,8vh),72px);font-weight:900;letter-spacing:-.04em}
 .slide h2 em{font-style:normal;color:var(--accent)}
 .slide .lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:44ch;margin:20px 0 28px}
 .s-num{font:600 12px var(--mono);color:var(--muted);letter-spacing:.12em;margin-bottom:18px}
@@ -101,13 +101,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .counter{font:12px var(--mono);color:var(--muted);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 
 .split{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.portrait{margin:0;justify-self:end;max-width:360px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;gap:14px}
+.portrait{margin:0;justify-self:end;max-width:300px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;gap:14px}
 .portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
-.portrait .bars{height:44px}
+.portrait .bars{height:32px}
+.portrait .heads{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.portrait .heads i{font:600 11px var(--mono);font-style:normal;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--fg)}
+[dir="rtl"] .portrait .heads i{font:600 12px "Cairo",var(--body)}
+.portrait .bio{margin:0;padding:0 4px 4px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .portrait figcaption{display:grid;gap:2px;padding:0 4px 4px}
 .portrait figcaption b{font-family:var(--display);font-size:16px}
 .portrait figcaption span{font:12px var(--mono);color:var(--muted)}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:20px}.split .portrait{order:-1;justify-self:stretch;grid-template-columns:84px 1fr;align-items:center;max-width:none;padding:10px;gap:14px}.portrait .bars{display:none}.portrait img{border-radius:12px}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:20px}.split .portrait{order:-1;justify-self:stretch;grid-template-columns:84px 1fr;align-items:center;max-width:none;padding:10px;gap:14px}.portrait .bars{display:none}.portrait img{border-radius:12px}.portrait .bio{grid-column:1/-1;padding:0 2px 2px}}
 .meters{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:18px}
 .bars{display:flex;align-items:flex-end;gap:5px;height:140px}
 .bars i{flex:1;border-radius:3px;background:linear-gradient(to top,#3fb68b 0 55%,var(--accent) 55% 82%,#e5484d 82%);height:var(--h);transform-origin:bottom;animation:lvl 1.6s ease-in-out infinite alternate;animation-delay:var(--d)}
@@ -129,8 +133,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .logos span{font-family:var(--display);font-weight:700;font-size:clamp(15px,2vw,22px);padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .mini-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:36px;border-top:2px solid var(--line)}
-.mini-tl div{padding:16px 12px 0 0;position:relative}
-.mini-tl div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.mini-tl div{padding-block-start:16px;padding-inline-end:12px;position:relative}
+.mini-tl div::before{content:"";position:absolute;top:-7px;inset-inline-start:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .mini-tl b{font-family:var(--display);font-size:20px;display:block}
 .mini-tl span{font-size:13px;color:var(--muted);display:block;line-height:1.4}
 @media (max-width:760px){.mini-tl{grid-template-columns:repeat(2,1fr);row-gap:20px}}
@@ -195,7 +199,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .svc .ic svg{width:22px;height:22px}
 .svc h3{font-size:18px;font-family:var(--body);font-weight:700}
 .svc p{margin:0;color:var(--muted);font-size:15px}
-.svc ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.svc ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14px}
 .svc .see{font-weight:700;font-size:14px;color:var(--accent);text-decoration:none;margin-top:auto}
 
 /* ---------- skills ---------- */
@@ -216,21 +220,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .certs b{display:block;font-size:15px}
 .certs span{font-size:14px;color:var(--muted)}
 .tl-role{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.tl-body ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:15px}
+.tl-body ul{margin:0 0 10px;padding-inline-start:18px;color:var(--muted);font-size:15px}
 
 /* ---------- career ---------- */
-.tl{position:relative;display:grid;gap:0;margin-left:8px}
-.tl::before{content:"";position:absolute;left:144px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;display:grid;gap:0;margin-inline-start:8px}
+.tl::before{content:"";position:absolute;inset-inline-start:144px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tl-item{display:grid;grid-template-columns:130px 1fr;gap:36px;padding-bottom:30px;position:relative}
-.tl-item::before{content:"";position:absolute;left:138px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.tl-year{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.5;text-align:right;font-variant-numeric:tabular-nums}
+.tl-item::before{content:"";position:absolute;inset-inline-start:138px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-year{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.5;text-align:end;font-variant-numeric:tabular-nums}
 .tl-body{min-width:0}
 .tl-body h3{font-size:18px;font-family:var(--body);font-weight:700;margin-bottom:4px}
 .tl-body p{margin:0 0 8px;color:var(--muted);max-width:64ch}
 .tl-body .works{display:flex;flex-wrap:wrap;gap:6px}
 .tl-body .works a{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);text-decoration:none}
 .tl-body .works a:hover{border-color:var(--accent)}
-@media (max-width:600px){.tl::before{left:6px}.tl-item{grid-template-columns:1fr;gap:4px;padding-left:30px}.tl-item::before{left:0}.tl-year{text-align:left;font-size:18px}}
+@media (max-width:600px){.tl::before{inset-inline-start:6px}.tl-item{grid-template-columns:1fr;gap:4px;padding-inline-start:30px}.tl-item::before{inset-inline-start:0}.tl-year{text-align:start;font-size:18px}}
 
 /* ---------- contact ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -242,172 +246,543 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .copied{font:12px var(--mono);color:var(--accent);min-height:1em}
 footer{padding-block:28px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- language switcher + RTL ---------- */
+.right{display:flex;align-items:center;gap:10px}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;cursor:pointer;font:600 12px var(--mono);color:var(--muted);min-width:30px;height:28px;border-radius:999px;padding:0 6px}
+.langs button[lang="ar"]{font:700 14px "Cairo",var(--body)}
+.langs button:hover{color:var(--fg)}
+.langs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:420px){.logo{font-size:15px}.langs button{min-width:26px;padding:0 4px}.nav .wrap{gap:8px}.right{gap:6px}}
+[dir="rtl"] .eyebrow,[dir="rtl"] .s-num,[dir="rtl"] .flabel,[dir="rtl"] .sub .grp,[dir="rtl"] .ct .lab,[dir="rtl"] .tl-role,[dir="rtl"] .cover .tag{letter-spacing:0}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .logo{letter-spacing:0}
+[dir="rtl"] h1,[dir="rtl"] h2{line-height:1.3}
+[dir="rtl"] .arrow svg{transform:scaleX(-1)}
+[dir="rtl"] .meter i{background:linear-gradient(270deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#e5484d))}
+.ltr{direction:ltr;unicode-bidi:isolate}
+:root{--mono-base:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+[dir="rtl"]{--mono:"JetBrains Mono","Cairo",ui-monospace,Menlo,Consolas,monospace}
+@media (max-height:880px) and (min-width:861px){.portrait .bars{display:none}}
 </style>
+
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#home">Bassem<span>.</span>Hachani</a>
+    <a class="logo ltr" href="#home">Bassem<span>.</span>Hachani</a>
     <ul class="menu" id="menu"></ul>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="right">
+      <div class="langs" id="langs" role="group"></div>
+      <button class="burger" id="burger" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </nav>
 <div class="mobile" id="mobile" hidden><div class="wrap" id="mobileInner"></div></div>
 
 <!-- HOME: presentation -->
-<section class="view" id="v-home" aria-label="Home presentation">
+<section class="view" id="v-home">
   <div class="deck" id="deck">
     <div class="track" id="track">
 
       <div class="slide"><div class="wrap split">
         <div>
-          <div class="s-num">01 · INTRO</div>
-          <div class="eyebrow" style="margin-bottom:14px">Bassem Hachani · also known as Mr.B</div>
-          <h2>Pictures and sound that cross <em>borders.</em></h2>
-          <p class="lead">Multimedia producer, senior video editor and promo producer for TV channels in Tunisia, Libya and Türkiye since 2010. As Mr.B, I also produce music: cinematic scores, Raï‑rock and Afro house.</p>
+          <div class="s-num"></div>
+          <div class="eyebrow" style="margin-bottom:14px" data-t="s1eyebrow"></div>
+          <h2 data-t="s1title"></h2>
+          <p class="lead" data-t="s1lead"></p>
           <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a class="btn primary" href="#portfolio">Explore the portfolio</a>
-            <button class="btn" data-go="1">Next slide →</button>
+            <a class="btn primary" href="#portfolio" data-t="s1cta"></a>
+            <button class="btn" data-go="1" data-t="nextSlide"></button>
           </div>
         </div>
         <figure class="portrait">
-          <img src="bassem.jpg" alt="Portrait of Bassem Hachani" width="308" height="308">
+          <img src="bassem.jpg" data-t-alt="photoAlt" alt="" width="308" height="308">
           <div class="bars" id="bars" aria-hidden="true"></div>
-          <figcaption><b>Bassem Hachani</b><span>Multimedia producer · Tunis</span></figcaption>
+          <figcaption><b data-t="photoName"></b><span class="heads" id="heads"></span></figcaption>
+          <p class="bio" data-t="bio"></p>
         </figure>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">02 · IN NUMBERS</div>
-        <h2>Fifteen years on air <em>and online.</em></h2>
+        <div class="s-num"></div>
+        <h2 data-t="s2title"></h2>
         <div class="statgrid">
-          <div class="stat"><b>15+</b><span>years in TV and digital production, since 2010</span></div>
-          <div class="stat"><b>12</b><span>TV channels and production houses</span></div>
-          <div class="stat"><b id="statWorks">70+</b><span>productions in this portfolio</span></div>
-          <div class="stat"><b>759K</b><span>views on one programme I produced</span></div>
+          <div class="stat"><b class="ltr">15+</b><span data-t="s2stats.0"></span></div>
+          <div class="stat"><b class="ltr">12</b><span data-t="s2stats.1"></span></div>
+          <div class="stat"><b class="ltr" id="statWorks">70+</b><span data-t="s2stats.2"></span></div>
+          <div class="stat"><b class="ltr">759K</b><span data-t="s2stats.3"></span></div>
         </div>
-        <p class="lead" style="margin-top:28px">Apple Certified Trainer in Final Cut Pro · Al Jazeera Media Training Center alumnus · Works in Arabic, French and English.</p>
+        <p class="lead" style="margin-top:28px" data-t="s2lead"></p>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">03 · WHAT I MAKE</div>
-        <h2>Two crafts, <em>one studio.</em></h2>
+        <div class="s-num"></div>
+        <h2 data-t="s3title"></h2>
         <div class="duo">
-          <a href="#portfolio-video"><div class="eyebrow">Video production</div><h3>TV, promos, ads, documentaries</h3>
-            <p>Shooting, multi‑camera, editing, colour, motion design and promos for TV channels, brands and documentaries, now boosted with AI video tools.</p>
-            <div class="tags"><span>Editing</span><span>Promos</span><span>Colour</span><span>Motion</span><span>AI video</span></div></a>
-          <a href="#portfolio-music"><div class="eyebrow">Music production</div><h3>Scores, fusion, club, covers</h3>
-            <p>As Mr.B at Chillout Studio Lab: cinematic OSTs, Raï‑rock and metal fusion, Afro house, DJ mixes and Arabic poetry set to music.</p>
-            <div class="tags"><span>Production</span><span>Mixing</span><span>DJ</span><span>AI music</span></div></a>
+          <a href="#portfolio-video"><div class="eyebrow" data-t="groups.video"></div><h3 data-t="s3video.0"></h3>
+            <p data-t="s3video.1"></p><div class="tags" data-tags="s3video"></div></a>
+          <a href="#portfolio-music"><div class="eyebrow" data-t="groups.music"></div><h3 data-t="s3music.0"></h3>
+            <p data-t="s3music.1"></p><div class="tags" data-tags="s3music"></div></a>
         </div>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">04 · FEATURED</div>
+        <div class="s-num"></div>
         <div style="display:grid;gap:16px">
-          <h2 style="margin-bottom:24px">Most watched <em>work.</em></h2>
+          <h2 style="margin-bottom:24px" data-t="s4title"></h2>
           <div class="feat3" id="feat3"></div>
         </div>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">05 · WHO I'VE WORKED WITH</div>
-        <h2>Broadcasters and <em>brands.</em></h2>
-        <p class="lead">Channels I've worked for, and brands I've edited and directed for.</p>
-        <div class="logos"><span>Libyan National TV</span><span>TRT World Forum</span><span>Salam TV</span><span>Alnabaa TV</span><span>Libya Panorama TV</span><span>Elhiwar Ettounsi</span><span>Tunisia World TV</span><span>Al Qatiba</span></div>
-        <div class="logos" style="margin-top:10px;opacity:.85"><span>Porsche</span><span>Coca‑Cola</span><span>Ooredoo</span><span>Orange</span><span>KIA</span><span>Carrefour</span><span>L'Oréal</span><span>Michelin</span><span>Motul</span><span>JVC</span><span>UNESCO</span><span>African Development Bank</span><span>Dhafer Youssef</span></div>
+        <div class="s-num"></div>
+        <h2 data-t="s5title"></h2>
+        <p class="lead" data-t="s5lead"></p>
+        <div class="logos" id="channels"></div>
+        <div class="logos" style="margin-top:10px;opacity:.85" dir="ltr"><span>Porsche</span><span>Coca‑Cola</span><span>Ooredoo</span><span>Orange</span><span>KIA</span><span>Carrefour</span><span>L'Oréal</span><span>Michelin</span><span>Motul</span><span>JVC</span><span>UNESCO</span><span>African Development Bank</span><span>Dhafer Youssef</span></div>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">06 · CAREER</div>
-        <h2>From Tunis to Istanbul <em>and back.</em></h2>
-        <div class="mini-tl">
-          <div><b>2010</b><span>Post‑production manager, Cometik</span></div>
-          <div><b>2012</b><span>Post‑production manager, Tunisia World TV</span></div>
-          <div><b>2015</b><span>Promo producer, Alnabaa TV</span></div>
-          <div><b>2019</b><span>Promo producer, Salam TV, Istanbul</span></div>
-          <div><b>2023</b><span>Post‑production trainer, Libyan National TV</span></div>
-          <div><b>2025</b><span>Multimedia and AI producer, Al Qatiba</span></div>
-        </div>
-        <div style="margin-top:32px"><a class="btn" href="#career">Full career timeline</a></div>
+        <div class="s-num"></div>
+        <h2 data-t="s6title"></h2>
+        <div class="mini-tl" id="miniTl"></div>
+        <div style="margin-top:32px"><a class="btn" href="#career" data-t="s6cta"></a></div>
       </div></div>
 
       <div class="slide"><div class="wrap">
-        <div class="s-num">07 · LET'S TALK</div>
-        <h2>Have a project? <em>Let's make it.</em></h2>
-        <p class="lead">Commissions, collaborations and studio work, for broadcasters, brands and artists.</p>
+        <div class="s-num"></div>
+        <h2 data-t="s7title"></h2>
+        <p class="lead" data-t="s7lead"></p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn primary" href="#contact">Contact me</a>
-          <a class="btn" href="#services">See services</a>
+          <a class="btn primary" href="#contact" data-t="contactMe"></a>
+          <a class="btn" href="#services" data-t="seeServices"></a>
         </div>
       </div></div>
 
     </div>
     <div class="deck-ui">
-      <button class="arrow" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
-      <span class="counter" id="counter">1 / 7</span>
-      <button class="arrow" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="arrow" id="prev" data-t-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="dots" id="dots" role="tablist"></div>
+      <span class="counter ltr" id="counter">1 / 7</span>
+      <button class="arrow" id="next" data-t-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
 
 <!-- PORTFOLIO -->
 <section class="view page" id="v-portfolio" hidden><div class="wrap">
-  <div class="page-head"><div class="eyebrow">Portfolio</div><h1>Every production, by category</h1>
-    <p>All my public work from both YouTube channels. Pick a category, search by title, and open any piece on YouTube.</p></div>
-  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+  <div class="page-head"><div class="eyebrow" data-t="pEyebrow"></div><h1 data-t="pTitle"></h1><p data-t="pLead"></p></div>
+  <div class="filters" id="filters" role="group"></div>
   <div class="toolbar">
-    <input class="search" id="q" type="search" placeholder="Search titles" aria-label="Search titles">
+    <input class="search" id="q" type="search" data-t-ph="search">
     <div style="display:flex;gap:12px;align-items:center"><span class="count" id="count"></span>
-      <select class="sort" id="sort" aria-label="Sort"><option value="views">Most viewed</option><option value="new">Newest</option><option value="old">Oldest</option></select></div>
+      <select class="sort" id="sort" data-t-aria="sortLabel"><option value="views"></option><option value="new"></option><option value="old"></option></select></div>
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <!-- SERVICES -->
 <section class="view page" id="v-services" hidden><div class="wrap">
-  <div class="page-head"><div class="eyebrow">Services</div><h1>What I can do for you</h1>
-    <p>From a 20‑second channel sting to a 40‑minute documentary, and from a club track to a full drama score.</p></div>
+  <div class="page-head"><div class="eyebrow" data-t="sEyebrow"></div><h1 data-t="sTitle"></h1><p data-t="sLead"></p></div>
   <div id="svcWrap"></div>
 </div></section>
 
 <!-- SKILLS -->
 <section class="view page" id="v-skills" hidden><div class="wrap">
-  <div class="page-head"><div class="eyebrow">Skills</div><h1>Skills and craft</h1>
-    <p>What I bring to a production, built over fifteen years of television, brand and music work, from my CV and certifications.</p></div>
+  <div class="page-head"><div class="eyebrow" data-t="kEyebrow"></div><h1 data-t="kTitle"></h1><p data-t="kLead"></p></div>
   <div class="skills" id="skills"></div>
 </div></section>
 
 <!-- CAREER -->
 <section class="view page" id="v-career" hidden><div class="wrap">
-  <div class="page-head"><div class="eyebrow">Career</div><h1>Career timeline</h1>
-    <p>Roles, channels and productions since 2010, with links to work from each period.</p></div>
+  <div class="page-head"><div class="eyebrow" data-t="cEyebrow"></div><h1 data-t="cTitle"></h1><p data-t="cLead"></p></div>
   <div class="tl" id="tl"></div>
 </div></section>
 
 <!-- CONTACT -->
 <section class="view page" id="v-contact" hidden><div class="wrap">
-  <div class="page-head"><div class="eyebrow">Contact</div><h1>Let's work together</h1>
-    <p>Tell me about your project, your timeline and a reference you like. I reply in Arabic, French or English. Based in Tunis, Tunisia.</p></div>
+  <div class="page-head"><div class="eyebrow" data-t="tEyebrow"></div><h1 data-t="tTitle"></h1><p data-t="tLead"></p></div>
   <div class="contact-grid">
-    <div class="ct"><div class="lab">Email</div><div class="val" id="email">bassemhachani@gmail.com</div>
-      <div class="acts"><button class="btn primary" data-copy="bassemhachani@gmail.com">Copy email</button><a class="btn" href="mailto:bassemhachani@gmail.com">Write an email</a></div><div class="copied" aria-live="polite"></div></div>
-    <div class="ct"><div class="lab">Phone</div><div class="val">+216 50 699 075</div>
-      <div class="acts"><button class="btn primary" data-copy="+21650699075">Copy number</button><a class="btn" href="tel:+21650699075">Call</a></div><div class="copied" aria-live="polite"></div></div>
-    <div class="ct"><div class="lab">WhatsApp</div><div class="val">+90 534 052 8254</div>
-      <div class="acts"><button class="btn primary" data-copy="+905340528254">Copy number</button><a class="btn" href="https://wa.me/905340528254" target="_blank" rel="noopener">Open WhatsApp</a></div><div class="copied" aria-live="polite"></div></div>
-    <div class="ct"><div class="lab">LinkedIn</div><div class="val">in/bassemhachani</div>
-      <div class="acts"><a class="btn" href="https://www.linkedin.com/in/bassemhachani/" target="_blank" rel="noopener">Open profile</a></div></div>
-    <div class="ct"><div class="lab">YouTube · video work</div><div class="val">@bassemhachani</div>
-      <div class="acts"><a class="btn" href="https://www.youtube.com/@bassemhachani" target="_blank" rel="noopener">Open channel</a></div></div>
-    <div class="ct"><div class="lab">YouTube · music as Mr.B</div><div class="val">@chillout-studio-lab</div>
-      <div class="acts"><a class="btn" href="https://www.youtube.com/@chillout-studio-lab" target="_blank" rel="noopener">Open channel</a></div></div>
+    <div class="ct"><div class="lab" data-t="lEmail"></div><div class="val"><span class="ltr">bassemhachani@gmail.com</span></div>
+      <div class="acts"><button class="btn primary" data-copy="bassemhachani@gmail.com" data-t="copyEmail"></button><a class="btn" href="mailto:bassemhachani@gmail.com" data-t="writeEmail"></a></div><div class="copied" aria-live="polite"></div></div>
+    <div class="ct"><div class="lab" data-t="lPhone"></div><div class="val"><span class="ltr">+216 50 699 075</span></div>
+      <div class="acts"><button class="btn primary" data-copy="+21650699075" data-t="copyNum"></button><a class="btn" href="tel:+21650699075" data-t="call"></a></div><div class="copied" aria-live="polite"></div></div>
+    <div class="ct"><div class="lab" data-t="lWhats"></div><div class="val"><span class="ltr">+90 534 052 8254</span></div>
+      <div class="acts"><button class="btn primary" data-copy="+905340528254" data-t="copyNum"></button><a class="btn" href="https://wa.me/905340528254" target="_blank" rel="noopener" data-t="openWa"></a></div><div class="copied" aria-live="polite"></div></div>
+    <div class="ct"><div class="lab" data-t="lLinked"></div><div class="val"><span class="ltr">in/bassemhachani</span></div>
+      <div class="acts"><a class="btn" href="https://www.linkedin.com/in/bassemhachani/" target="_blank" rel="noopener" data-t="openProfile"></a></div></div>
+    <div class="ct"><div class="lab" data-t="lYtVideo"></div><div class="val"><span class="ltr">@bassemhachani</span></div>
+      <div class="acts"><a class="btn" href="https://www.youtube.com/@bassemhachani" target="_blank" rel="noopener" data-t="openChannel"></a></div></div>
+    <div class="ct"><div class="lab" data-t="lYtMusic"></div><div class="val"><span class="ltr">@chillout-studio-lab</span></div>
+      <div class="acts"><a class="btn" href="https://www.youtube.com/@chillout-studio-lab" target="_blank" rel="noopener" data-t="openChannel"></a></div></div>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Bassem Hachani · Mr.B</span><span>bassemhachani@gmail.com · +216 50 699 075</span></div></footer>
+<footer><div class="wrap"><span data-t="footer"></span><span class="ltr">bassemhachani@gmail.com · +216 50 699 075</span></div></footer>
 
 <script>
+/* Translations for the portfolio. Order everywhere: en, fr, ar, tr */
+window.LANGS = ["en","fr","ar","tr"];
+window.LANG_LABEL = {en:"EN", fr:"FR", ar:"ع", tr:"TR"};
+window.LANG_NAME = {en:"English", fr:"Français", ar:"العربية", tr:"Türkçe"};
+
+window.UI = {
+ nav:{home:["Home","Accueil","الرئيسية","Ana Sayfa"],portfolio:["Portfolio","Portfolio","الأعمال","Portföy"],services:["Services","Services","الخدمات","Hizmetler"],skills:["Skills","Compétences","المهارات","Yetenekler"],career:["Career","Parcours","المسيرة","Kariyer"],contact:["Contact","Contact","تواصل","İletişim"]},
+ groups:{video:["Video production","Production vidéo","الإنتاج المرئي","Video prodüksiyon"],music:["Music production","Production musicale","الإنتاج الموسيقي","Müzik prodüksiyonu"]},
+ groupShort:{video:["Video","Vidéo","فيديو","Video"],music:["Music","Musique","موسيقى","Müzik"]},
+ allOf:{video:["All video production","Toute la production vidéo","كل الإنتاج المرئي","Tüm video prodüksiyon"],music:["All music production","Toute la production musicale","كل الإنتاج الموسيقي","Tüm müzik prodüksiyonu"]},
+ menuOpen:["Open menu","Ouvrir le menu","افتح القائمة","Menüyü aç"],
+ langLabel:["Language","Langue","اللغة","Dil"],
+ // home deck
+ slideTags:[["INTRO","IN NUMBERS","WHAT I MAKE","FEATURED","WHO I'VE WORKED WITH","CAREER","LET'S TALK"],["INTRO","EN CHIFFRES","CE QUE JE FAIS","À LA UNE","ILS M’ONT FAIT CONFIANCE","PARCOURS","PARLONS-EN"],["مقدمة","بالأرقام","ماذا أقدّم","أعمال مميزة","عملت مع","المسيرة","لنتحدث"],["GİRİŞ","RAKAMLARLA","NE YAPIYORUM","ÖNE ÇIKANLAR","BİRLİKTE ÇALIŞTIKLARIM","KARİYER","KONUŞALIM"]],
+ s1eyebrow:["Bassem Hachani · also known as Mr.B","Bassem Hachani · alias Mr.B","بسام الحشاني · المعروف بـ Mr.B","Bassem Hachani · nam-ı diğer Mr.B"],
+ s1title:["Pictures and sound that cross <em>borders.</em>","Des images et des sons qui traversent les <em>frontières.</em>","صورة وصوت <em>بلا حدود.</em>","Sınırları aşan <em>görüntü ve ses.</em>"],
+ s1lead:["Multimedia producer, senior video editor and promo producer for TV channels in Tunisia, Libya and Türkiye since 2010. As Mr.B, I also produce music: cinematic scores, Raï‑rock and Afro house.","Producteur multimédia, monteur senior et producteur de promos pour des chaînes de télévision en Tunisie, en Libye et en Turquie depuis 2010. Sous le nom de Mr.B, je produis aussi de la musique : musiques de films, raï‑rock et afro house.","منتج وسائط متعددة ومونتير أول ومنتج برومو لقنوات تلفزيونية في تونس وليبيا وتركيا منذ 2010. وباسم Mr.B أنتج الموسيقى أيضاً: موسيقى تصويرية وراي‑روك وأفرو هاوس.","2010’dan beri Tunus, Libya ve Türkiye’deki TV kanalları için multimedya yapımcısı, kıdemli kurgucu ve tanıtım yapımcısı. Mr.B adıyla müzik de üretiyorum: sinematik müzikler, raï‑rock ve afro house."],
+ s1cta:["Explore the portfolio","Découvrir le portfolio","استكشف الأعمال","Portföyü keşfet"],
+ nextSlide:["Next slide →","Diapositive suivante →","الشريحة التالية ←","Sonraki slayt →"],
+ photoAlt:["Portrait of Bassem Hachani","Portrait de Bassem Hachani","صورة بسام الحشاني","Bassem Hachani portresi"],
+ photoName:["Bassem Hachani","Bassem Hachani","بسام الحشاني","Bassem Hachani"],
+ photoRole:["Multimedia producer · Tunis","Producteur multimédia · Tunis","منتج وسائط متعددة · تونس","Multimedya yapımcısı · Tunus"],
+ bio:["Experienced multimedia producer with more than 15 years in television and digital production. Skilled in shooting, multi‑camera operation, editing, motion and graphic design, colour grading, audio, lighting and technical setup. Proficient in AI tools for video, photo and music, delivering engaging content with strong storytelling.",
+      "Producteur multimédia expérimenté, avec plus de 15 ans en production télévisée et digitale. Tournage, multicaméra, montage, motion et graphic design, étalonnage, son, lumière et installation technique. Maîtrise des outils d’IA pour la vidéo, la photo et la musique, au service de contenus forts et bien racontés.",
+      "منتج وسائط متعددة بخبرة تزيد على 15 عاماً في الإنتاج التلفزيوني والرقمي. متمكّن من التصوير وتشغيل الكاميرات المتعددة والمونتاج والموشن والتصميم الغرافيكي وتصحيح الألوان والصوت والإضاءة والتجهيز التقني. أتقن أدوات الذكاء الاصطناعي للفيديو والصورة والموسيقى لتقديم محتوى جذاب بسرد قوي.",
+      "Televizyon ve dijital prodüksiyonda 15 yılı aşkın deneyime sahip multimedya yapımcısı. Çekim, çok kameralı yayın, kurgu, motion ve grafik tasarım, renk düzenleme, ses, ışık ve teknik kurulumda uzman. Video, fotoğraf ve müzik için yapay zekâ araçlarını kullanarak güçlü hikâye anlatımına sahip içerikler üretiyor."],
+ s2title:["Fifteen years on air <em>and online.</em>","Quinze ans à l’antenne <em>et en ligne.</em>","خمسة عشر عاماً على الشاشة <em>وعلى الإنترنت.</em>","On beş yıl ekranda <em>ve internette.</em>"],
+ s2stats:[["years in TV and digital production, since 2010","TV channels and production houses","productions in this portfolio","views on one programme I produced"],["ans de production TV et digitale, depuis 2010","chaînes TV et sociétés de production","productions dans ce portfolio","vues sur une émission que j’ai produite"],["عاماً في الإنتاج التلفزيوني والرقمي منذ 2010","قناة تلفزيونية وشركة إنتاج","عملاً في هذا الملف","مشاهدة لبرنامج من إنتاجي"],["yıl TV ve dijital prodüksiyon, 2010’dan beri","TV kanalı ve yapım şirketi","bu portföydeki yapım","yapımcılığını yaptığım bir programın izlenmesi"]],
+ s2lead:["Apple Certified Trainer in Final Cut Pro · Al Jazeera Media Training Center alumnus · Works in Arabic, French and English.","Formateur certifié Apple sur Final Cut Pro · Formé au centre de formation d’Al Jazeera · Travaille en arabe, en français et en anglais.","مدرّب معتمد من Apple على Final Cut Pro · خريج مركز الجزيرة للتدريب الإعلامي · أعمل بالعربية والفرنسية والإنجليزية.","Final Cut Pro Apple Sertifikalı Eğitmen · Al Jazeera Medya Eğitim Merkezi mezunu · Arapça, Fransızca ve İngilizce çalışıyorum."],
+ s3title:["Two crafts, <em>one studio.</em>","Deux métiers, <em>un seul studio.</em>","حرفتان، <em>استوديو واحد.</em>","İki zanaat, <em>tek stüdyo.</em>"],
+ s3video:[["TV, promos, ads, documentaries","Shooting, multi‑camera, editing, colour, motion design and promos for TV channels, brands and documentaries, now boosted with AI video tools.",["Editing","Promos","Colour","Motion","AI video"]],
+          ["TV, promos, pubs, documentaires","Tournage, multicaméra, montage, étalonnage, motion design et promos pour des chaînes, des marques et des documentaires, avec en renfort les outils vidéo IA.",["Montage","Promos","Étalonnage","Motion","Vidéo IA"]],
+          ["تلفزيون، برومو، إعلانات، وثائقيات","تصوير وكاميرات متعددة ومونتاج وتصحيح ألوان وموشن ديزاين وبرومو للقنوات والعلامات التجارية والأفلام الوثائقية، مدعومة بأدوات الفيديو بالذكاء الاصطناعي.",["مونتاج","برومو","ألوان","موشن","فيديو بالذكاء الاصطناعي"]],
+          ["TV, tanıtım, reklam, belgesel","Kanallar, markalar ve belgeseller için çekim, çok kameralı yayın, kurgu, renk, motion tasarım ve tanıtımlar; yapay zekâ video araçlarıyla güçlendirilmiş.",["Kurgu","Tanıtım","Renk","Motion","YZ video"]]],
+ s3music:[["Scores, fusion, club, covers","As Mr.B at Chillout Studio Lab: cinematic scores, Raï‑rock and metal fusion, Afro house, DJ mixes and Arabic poetry set to music.",["Production","Mixing","DJ","AI music"]],
+          ["Musiques de films, fusion, club, reprises","Sous le nom de Mr.B, au Chillout Studio Lab : musiques de films, fusion raï‑rock et metal, afro house, DJ mixes et poésie arabe mise en musique.",["Production","Mixage","DJ","Musique IA"]],
+          ["موسيقى تصويرية، فيوجن، نوادي، إعادة توزيع","باسم Mr.B في Chillout Studio Lab: موسيقى تصويرية وفيوجن راي‑روك وميتال وأفرو هاوس وميكسات دي جي وشعر عربي مغنّى.",["إنتاج","ميكساج","دي جي","موسيقى بالذكاء الاصطناعي"]],
+          ["Film müzikleri, füzyon, kulüp, cover","Chillout Studio Lab’da Mr.B olarak: sinematik müzikler, raï‑rock ve metal füzyon, afro house, DJ mixleri ve müziğe dönüşen Arap şiiri.",["Prodüksiyon","Miks","DJ","YZ müzik"]]],
+ s4title:["Most watched <em>work.</em>","Les plus <em>regardés.</em>","الأعمال <em>الأكثر مشاهدة.</em>","En çok <em>izlenenler.</em>"],
+ featVideo:["Video highlight · Al Qatiba TV","Vidéo phare · Al Qatiba TV","أبرز الأعمال المرئية · الكتيبة","Öne çıkan video · Al Qatiba TV"],
+ featMusic:["Music highlight · Chillout Studio Lab","Titre phare · Chillout Studio Lab","أبرز الأعمال الموسيقية · Chillout Studio Lab","Öne çıkan müzik · Chillout Studio Lab"],
+ views:["views","vues","مشاهدة","izlenme"],
+ s5title:["Broadcasters and <em>brands.</em>","Diffuseurs et <em>marques.</em>","قنوات <em>وعلامات تجارية.</em>","Yayıncılar ve <em>markalar.</em>"],
+ s5lead:["Channels I’ve worked for, and brands I’ve edited and directed for.","Les chaînes pour lesquelles j’ai travaillé, et les marques pour lesquelles j’ai monté et réalisé.","قنوات عملت معها، وعلامات تجارية أنجزت لها المونتاج والإخراج.","Çalıştığım kanallar ve kurgu ile yönetmenlik yaptığım markalar."],
+ channels:[["Libyan National TV","TRT World Forum","Salam TV","Alnabaa TV","Libya Panorama TV","Elhiwar Ettounsi","Tunisia World TV","Al Qatiba"],["TV nationale libyenne","TRT World Forum","Salam TV","Alnabaa TV","Libya Panorama TV","Elhiwar Ettounsi","Tunisia World TV","Al Qatiba"],["التلفزيون الوطني الليبي","منتدى TRT World","قناة سلام","قناة النبأ","قناة ليبيا بانوراما","الحوار التونسي","Tunisia World TV","الكتيبة"],["Libya Ulusal TV","TRT World Forum","Salam TV","Alnabaa TV","Libya Panorama TV","Elhiwar Ettounsi","Tunisia World TV","Al Qatiba"]],
+ s6title:["From Tunis to Istanbul <em>and back.</em>","De Tunis à Istanbul, <em>et retour.</em>","من تونس إلى إسطنبول <em>والعودة.</em>","Tunus’tan İstanbul’a <em>ve geri.</em>"],
+ s6items:[["Post‑production manager, Cometik","Post‑production manager, Tunisia World TV","Promo producer, Alnabaa TV","Promo producer, Salam TV, Istanbul","Post‑production trainer, Libyan National TV","Multimedia and AI producer, Al Qatiba"],
+          ["Directeur de post‑production, Cometik","Directeur de post‑production, Tunisia World TV","Producteur de promos, Alnabaa TV","Producteur de promos, Salam TV, Istanbul","Formateur en post‑production, TV nationale libyenne","Producteur multimédia et IA, Al Qatiba"],
+          ["مدير ما بعد الإنتاج، Cometik","مدير ما بعد الإنتاج، Tunisia World TV","منتج برومو، قناة النبأ","منتج برومو، قناة سلام، إسطنبول","مدرّب ما بعد الإنتاج، التلفزيون الوطني الليبي","منتج وسائط متعددة وذكاء اصطناعي، الكتيبة"],
+          ["Post‑prodüksiyon müdürü, Cometik","Post‑prodüksiyon müdürü, Tunisia World TV","Tanıtım yapımcısı, Alnabaa TV","Tanıtım yapımcısı, Salam TV, İstanbul","Post‑prodüksiyon eğitmeni, Libya Ulusal TV","Multimedya ve YZ yapımcısı, Al Qatiba"]],
+ s6cta:["Full career timeline","Tout le parcours","المسيرة المهنية كاملة","Tüm kariyer"],
+ s7title:["Have a project? <em>Let’s make it.</em>","Un projet ? <em>Réalisons‑le.</em>","لديك مشروع؟ <em>لننجزه معاً.</em>","Bir projeniz mi var? <em>Hadi yapalım.</em>"],
+ s7lead:["Commissions, collaborations and studio work, for broadcasters, brands and artists.","Commandes, collaborations et travail en studio, pour les chaînes, les marques et les artistes.","طلبات خاصة وتعاون وعمل استوديو للقنوات والعلامات التجارية والفنانين.","Yayıncılar, markalar ve sanatçılar için siparişler, iş birlikleri ve stüdyo işleri."],
+ contactMe:["Contact me","Me contacter","تواصل معي","Bana ulaşın"],
+ seeServices:["See services","Voir les services","اطّلع على الخدمات","Hizmetleri gör"],
+ prev:["Previous slide","Diapositive précédente","الشريحة السابقة","Önceki slayt"],
+ next:["Next slide","Diapositive suivante","الشريحة التالية","Sonraki slayt"],
+ slide:["Slide","Diapositive","الشريحة","Slayt"],
+ // portfolio
+ pEyebrow:["Portfolio","Portfolio","الأعمال","Portföy"],
+ pTitle:["Every production, by category","Toutes mes productions, par catégorie","كل إنتاجاتي حسب الفئة","Tüm yapımlar, kategoriye göre"],
+ pLead:["All my public work from both YouTube channels. Pick a category, search by title, and open any piece on YouTube.","Tous mes travaux publics sur mes deux chaînes YouTube. Choisissez une catégorie, cherchez par titre et ouvrez chaque vidéo sur YouTube.","جميع أعمالي المنشورة على قناتيّ في يوتيوب. اختر فئة، وابحث بالعنوان، وافتح أي عمل على يوتيوب.","İki YouTube kanalımdaki tüm herkese açık işlerim. Bir kategori seçin, başlığa göre arayın ve istediğiniz işi YouTube’da açın."],
+ allWork:["All work","Tout","كل الأعمال","Tüm işler"],
+ search:["Search titles","Rechercher un titre","ابحث في العناوين","Başlıklarda ara"],
+ sort:[["Most viewed","Newest","Oldest"],["Les plus vues","Les plus récentes","Les plus anciennes"],["الأكثر مشاهدة","الأحدث","الأقدم"],["En çok izlenen","En yeni","En eski"]],
+ sortLabel:["Sort","Trier","ترتيب","Sırala"],
+ countOf:["of","sur","من","/"],
+ empty:["No productions match “{q}”. Try another word or category.","Aucune production ne correspond à « {q} ». Essayez un autre mot ou une autre catégorie.","لا توجد أعمال تطابق «{q}». جرّب كلمة أو فئة أخرى.","“{q}” ile eşleşen yapım yok. Başka bir kelime veya kategori deneyin."],
+ watchOn:["watch on YouTube","regarder sur YouTube","شاهد على يوتيوب","YouTube’da izle"],
+ // services
+ sEyebrow:["Services","Services","الخدمات","Hizmetler"],
+ sTitle:["What I can do for you","Ce que je peux faire pour vous","ماذا يمكنني أن أقدّم لك","Sizin için neler yapabilirim"],
+ sLead:["From a 20‑second channel sting to a 3‑hour interview, and from a club track to a full drama score.","D’un habillage de chaîne de 20 secondes à un entretien de 3 heures, d’un morceau club à une bande originale complète.","من فاصل قناة مدته 20 ثانية إلى حوار من 3 ساعات، ومن مقطوعة للنوادي إلى موسيقى تصويرية كاملة لمسلسل.","20 saniyelik kanal jeneriğinden 3 saatlik röportaja, kulüp parçasından eksiksiz dizi müziğine."],
+ nServices:["services","services","خدمات","hizmet"],
+ seeExamples:["See examples →","Voir des exemples →","شاهد أمثلة ←","Örnekleri gör →"],
+ // skills
+ kEyebrow:["Skills","Compétences","المهارات","Yetenekler"],
+ kTitle:["Skills and craft","Compétences et savoir‑faire","المهارات والحرفة","Yetenekler ve uzmanlık"],
+ kLead:["What I bring to a production, built over fifteen years of television, brand and music work, from my CV and certifications.","Ce que j’apporte à une production, fruit de quinze ans de télévision, de marques et de musique, d’après mon CV et mes certifications.","ما أقدّمه لأي إنتاج، بناءً على خمسة عشر عاماً من العمل في التلفزيون والعلامات التجارية والموسيقى، وفق سيرتي الذاتية وشهاداتي.","On beş yıllık televizyon, marka ve müzik deneyimiyle bir yapıma kattıklarım; özgeçmişim ve sertifikalarıma göre."],
+ // career
+ cEyebrow:["Career","Parcours","المسيرة","Kariyer"],
+ cTitle:["Career timeline","Parcours professionnel","المسيرة المهنية","Kariyer zaman çizelgesi"],
+ cLead:["Roles, channels and productions since 2010, with links to work from each period.","Postes, chaînes et productions depuis 2010, avec des liens vers les travaux de chaque période.","المناصب والقنوات والإنتاجات منذ 2010، مع روابط لأعمال كل مرحلة.","2010’dan bu yana görevler, kanallar ve yapımlar; her döneme ait işlerin bağlantılarıyla."],
+ now:["now","aujourd’hui","الآن","bugün"],
+ // contact
+ tEyebrow:["Contact","Contact","تواصل","İletişim"],
+ tTitle:["Let’s work together","Travaillons ensemble","لنعمل معاً","Birlikte çalışalım"],
+ tLead:["Tell me about your project, your timeline and a reference you like. I reply in Arabic, French or English. Based in Tunis, Tunisia.","Parlez‑moi de votre projet, de vos délais et d’une référence qui vous plaît. Je réponds en arabe, en français ou en anglais. Basé à Tunis, Tunisie.","حدّثني عن مشروعك وموعده ومرجع يعجبك. أردّ بالعربية أو الفرنسية أو الإنجليزية. مقيم في تونس العاصمة.","Projenizi, takviminizi ve beğendiğiniz bir referansı anlatın. Arapça, Fransızca veya İngilizce yanıt veriyorum. Tunus’ta yaşıyorum."],
+ lEmail:["Email","E‑mail","البريد الإلكتروني","E‑posta"],
+ lPhone:["Phone","Téléphone","الهاتف","Telefon"],
+ lWhats:["WhatsApp","WhatsApp","واتساب","WhatsApp"],
+ lLinked:["LinkedIn","LinkedIn","لينكدإن","LinkedIn"],
+ lYtVideo:["YouTube · video work","YouTube · vidéo","يوتيوب · الأعمال المرئية","YouTube · video işleri"],
+ lYtMusic:["YouTube · music as Mr.B","YouTube · musique, Mr.B","يوتيوب · الموسيقى باسم Mr.B","YouTube · Mr.B müzikleri"],
+ copyEmail:["Copy email","Copier l’e‑mail","انسخ البريد","E‑postayı kopyala"],
+ writeEmail:["Write an email","Écrire un e‑mail","اكتب رسالة","E‑posta yaz"],
+ copyNum:["Copy number","Copier le numéro","انسخ الرقم","Numarayı kopyala"],
+ call:["Call","Appeler","اتصل","Ara"],
+ openWa:["Open WhatsApp","Ouvrir WhatsApp","افتح واتساب","WhatsApp’ı aç"],
+ openProfile:["Open profile","Voir le profil","افتح الملف الشخصي","Profili aç"],
+ openChannel:["Open channel","Voir la chaîne","افتح القناة","Kanalı aç"],
+ copied:["Copied","Copié","تم النسخ","Kopyalandı"],
+ selected:["Selected. Press Ctrl+C or ⌘C to copy","Sélectionné. Appuyez sur Ctrl+C ou ⌘C pour copier","تم التحديد. اضغط Ctrl+C أو ⌘C للنسخ","Seçildi. Kopyalamak için Ctrl+C veya ⌘C’ye basın"],
+ footer:["© 2026 Bassem Hachani · Mr.B","© 2026 Bassem Hachani · Mr.B","© 2026 بسام الحشاني · Mr.B","© 2026 Bassem Hachani · Mr.B"]
+};
+
+/* category names and short tags */
+window.CAT_TXT = {
+ drama:[["Drama & Cinema","Drama"],["Fiction & cinéma","Fiction"],["الدراما والسينما","دراما"],["Dizi & Sinema","Dizi"]],
+ tv:[["TV Programmes","TV"],["Émissions TV","TV"],["البرامج التلفزيونية","تلفزيون"],["TV Programları","TV"]],
+ news:[["News & Political Shows","News"],["Info & émissions politiques","Info"],["الأخبار والبرامج السياسية","أخبار"],["Haber & Siyaset Programları","Haber"]],
+ promo:[["Trailers & Promos","Promo"],["Bandes‑annonces & promos","Promo"],["الإعلانات الترويجية","برومو"],["Fragmanlar & Tanıtımlar","Tanıtım"]],
+ ads:[["Commercials & Brands","Ad"],["Publicités & marques","Pub"],["الإعلانات التجارية","إعلان"],["Reklamlar & Markalar","Reklam"]],
+ doc:[["Documentaries","Doc"],["Documentaires","Doc"],["الأفلام الوثائقية","وثائقي"],["Belgeseller","Belgesel"]],
+ mv:[["Music Videos & Visuals","MV"],["Clips & créations visuelles","Clip"],["الكليبات والأعمال البصرية","كليب"],["Müzik Videoları & Görseller","Klip"]],
+ ost:[["Cinematic & Drama OST","OST"],["Musiques de films & séries","BO"],["الموسيقى التصويرية","موسيقى تصويرية"],["Sinematik & Dizi Müzikleri","OST"]],
+ rock:[["Rock & Metal Fusion","Rock"],["Fusion rock & metal","Rock"],["فيوجن روك وميتال","روك"],["Rock & Metal Füzyon","Rock"]],
+ dance:[["Dance, Club & DJ Mixes","Dance"],["Dance, club & DJ mixes","Dance"],["موسيقى النوادي وميكسات دي جي","دانس"],["Dans, Kulüp & DJ Mixleri","Dans"]],
+ folk:[["Covers & Folk","Covers"],["Reprises & folk","Reprise"],["إعادة توزيع وفولك","كوفر"],["Cover & Halk Müziği","Cover"]],
+ poem:[["Poetry in Music","Poetry"],["Poésie en musique","Poésie"],["الشعر المغنّى","شعر"],["Müzikte Şiir","Şiir"]]
+};
+
+/* video descriptions: id -> [en, fr, ar, tr] */
+window.DESC = {
+ "9dWPzUXUvcw":["Emotional Turkish duet, male and female vocals.","Duo turc émouvant, voix masculine et féminine.","دويتو تركي مؤثر بصوتين رجالي ونسائي.","Kadın ve erkek sesiyle duygusal Türkçe düet."],
+ "DdNPjuhmMRo":["Rida Idris’ hit reworked in Anatolian folk style.","Le tube de Rida Idris revisité en folk anatolien.","أغنية رضا إدريس بتوزيع فولكلوري أناضولي.","Rida Idris’in hiti Anadolu halk müziği tarzında."],
+ "lKywBacc6-U":["Khaled feat. Mr.B. Rock ’n’ Raï fusion.","Khaled feat. Mr.B. Fusion rock ’n’ raï.","خالد مع Mr.B. فيوجن روك وراي.","Khaled feat. Mr.B. Rock ’n’ Raï füzyonu."],
+ "XPJExmJAW8o":["Tunisian folklore as oriental metal.","Le folklore tunisien version metal oriental.","الفلكلور التونسي بأسلوب الميتال الشرقي.","Tunus folkloru oryantal metal olarak."],
+ "RyqUBCaV2nU":["Gaza’s anthem of freedom, as hard rock.","L’hymne de liberté de Gaza, version hard rock.","نشيد الحرية من غزة بأسلوب الهارد روك.","Gazze’nin özgürlük marşı, hard rock olarak."],
+ "HOYWrwyhCQ8":["Dark modern Turkish drama theme, piano and strings.","Thème sombre de série turque, piano et cordes.","موسيقى درامية تركية قاتمة، بيانو ووتريات.","Karanlık modern Türk dizisi teması, piyano ve yaylılar."],
+ "kyGob8XQKV8":["Epic Ottoman‑era battle theme.","Thème de bataille épique de l’ère ottomane.","موسيقى معركة ملحمية من الحقبة العثمانية.","Osmanlı dönemi epik savaş teması."],
+ "SGgD4eruRfE":["Orchestral sequel with war drums.","Suite orchestrale aux tambours de guerre.","الجزء الثاني الأوركسترالي بطبول الحرب.","Savaş davullarıyla orkestral devam."],
+ "-goo2AFd2Ss":["Libyan pop as an Afro house cover, feat. Rida Idris.","Pop libyenne en reprise afro house, feat. Rida Idris.","أغنية ليبية بتوزيع أفرو هاوس مع رضا إدريس.","Libya popu afro house cover olarak, feat. Rida Idris."],
+ "cdRlaILi7KU":["High‑energy Arabic club track.","Titre club arabe plein d’énergie.","مقطوعة عربية حماسية للنوادي.","Yüksek enerjili Arapça kulüp parçası."],
+ "_WNcAbS0X60":["Lotfi Bouchnek feat. N1RVAAN, mixed by Mr.B.","Lotfi Bouchnek feat. N1RVAAN, mixé par Mr.B.","لطفي بوشناق مع N1RVAAN، ميكساج Mr.B.","Lotfi Bouchnek feat. N1RVAAN, miks: Mr.B."],
+ "2ZL3jqjBbxk":["Deep, vocal and Afro house DJ set.","DJ set deep, vocal et afro house.","ميكس دي جي ديب وفوكال وأفرو هاوس.","Deep, vokal ve afro house DJ seti."],
+ "sJcpGHRa1hA":["Extended DJ version of Notorious feat. Pitbull.","Version DJ longue de Notorious feat. Pitbull.","نسخة دي جي ممتدة من Notorious مع Pitbull.","Notorious feat. Pitbull’un uzun DJ versiyonu."],
+ "7K0vWRJJVe0":["Poem by Mohamed Sghaier Ouled Ahmed, set to music.","Poème de Mohamed Sghaier Ouled Ahmed mis en musique.","قصيدة محمد الصغير أولاد أحمد ملحّنة.","Mohamed Sghaier Ouled Ahmed’in şiiri, bestelenmiş."],
+ "x6sMxI4SEIs":["Abu Nuwas’ wine poem over a jazzy bar rhythm.","Le poème bachique d’Abou Nouwas sur un rythme jazzy.","خمرية أبي نواس على إيقاع جاز.","Ebu Nuvas’ın şarap şiiri caz ritmiyle."],
+ "nTpPZXjRWQo":["Al Qatiba TV · long‑form interview with Safi Said. Production and post‑production.","Al Qatiba TV · long entretien avec Safi Said. Production et post‑production.","الكتيبة · حوار مطوّل مع الصافي سعيد. إنتاج وما بعد الإنتاج.","Al Qatiba TV · Safi Said ile uzun röportaj. Yapım ve post‑prodüksiyon."],
+ "mMstNNqO7vs":["Al Qatiba TV · Maahouch Podcast, episode 1. Production and post‑production.","Al Qatiba TV · Maahouch Podcast, épisode 1. Production et post‑production.","الكتيبة · ماهوش بودكاست، الحلقة الأولى. إنتاج وما بعد الإنتاج.","Al Qatiba TV · Maahouch Podcast, 1. bölüm. Yapım ve post‑prodüksiyon."],
+ "WJ-_28V_AoQ":["Ramadan TV programme, 2009–2010 season (excerpt).","Émission de Ramadan, saison 2009–2010 (extrait).","برنامج رمضاني، موسم 2009–2010 (مقتطف).","Ramazan programı, 2009–2010 sezonu (kesit)."],
+ "83ny3n9JKrY":["Ramadan 2012 cooking show on Al Wataniya 1.","Émission culinaire du Ramadan 2012 sur Al Wataniya 1.","برنامج طبخ رمضان 2012 على الوطنية 1.","Al Wataniya 1’de Ramazan 2012 yemek programı."],
+ "6d1t4H6Qdng":["Hidden‑camera show with Raouf Kouka, Ramadan 2009.","Caméra cachée avec Raouf Kouka, Ramadan 2009.","الكاميرا الخفية مع رؤوف كوكة، رمضان 2009.","Raouf Kouka ile gizli kamera, Ramazan 2009."],
+ "RDfiWyWITJE":["Full episode of the Dragunov series.","Épisode complet de la série Dragunov.","حلقة كاملة من مسلسل دراغونوف.","Dragunov dizisinin tam bölümü."],
+ "InpZy933TaY":["Motoring programme, first episode.","Émission automobile, premier épisode.","برنامج سيارات، الحلقة الأولى.","Otomobil programı, ilk bölüm."],
+ "5ecWTVS4d8E":["Motoring programme segment.","Séquence d’émission automobile.","فقرة من برنامج سيارات.","Otomobil programından bölüm."],
+ "fMyGF-vmsEc":["Africa Cup of Nations sports show.","Émission sportive sur la CAN.","برنامج رياضي عن كأس أمم أفريقيا.","Afrika Uluslar Kupası spor programı."],
+ "PF1FtNIucec":["Sports magazine, 19 June 2012.","Magazine sportif, 19 juin 2012.","مجلة رياضية، 19 جوان 2012.","Spor magazini, 19 Haziran 2012."],
+ "cRrhuJ-hF-s":["Highlights reel, April 2013.","Best of, avril 2013.","أبرز اللقطات، أفريل 2013.","En iyi anlar, Nisan 2013."],
+ "iIWgc5V81GM":["Libyan TV programme.","Émission de télévision libyenne.","برنامج تلفزيوني ليبي.","Libya TV programı."],
+ "vaQsHr2Y7v8":["TV programme episode.","Épisode d’émission TV.","حلقة من برنامج تلفزيوني.","TV programı bölümü."],
+ "l-H70Qx6rt0":["Religious‑culture programme, episode 8.","Émission culturelle et religieuse, épisode 8.","برنامج إضاءات، الحلقة الثامنة.","Din ve kültür programı, 8. bölüm."],
+ "KBflTJ1M65o":["Reading programme, episode 1.","Émission sur la lecture, épisode 1.","برنامج إقرأ معي، الحلقة الأولى.","Okuma programı, 1. bölüm."],
+ "UJ_Dv10ARPU":["Long‑form TV production.","Production TV de long format.","إنتاج تلفزيوني طويل.","Uzun formatlı TV yapımı."],
+ "MLEZfCrlxjk":["Report on the Tunisian Constituent Assembly elections.","Reportage sur les élections de l’Assemblée constituante tunisienne.","تقرير عن انتخابات المجلس الوطني التأسيسي في تونس.","Tunus Kurucu Meclis seçimleri üzerine röportaj."],
+ "lGTjzleNCZ0":["Party campaign report.","Reportage de campagne électorale.","تقرير عن حملة انتخابية.","Seçim kampanyası röportajı."],
+ "xyYqwPyGt9Q":["Ettakatol campaign speech.","Discours de campagne d’Ettakatol.","خطاب انتخابي لحزب التكتل.","Ettakatol kampanya konuşması."],
+ "NHRy8BOc5bc":["Political interview series.","Série d’entretiens politiques.","سلسلة حوارات سياسية.","Siyasi röportaj dizisi."],
+ "P9ZRUGJ5ROg":["Political interview series.","Série d’entretiens politiques.","سلسلة حوارات سياسية.","Siyasi röportaj dizisi."],
+ "NEcRbO20wwY":["Political interview series.","Série d’entretiens politiques.","سلسلة حوارات سياسية.","Siyasi röportaj dizisi."],
+ "dn0-Kup5Itg":["Political interview series.","Série d’entretiens politiques.","سلسلة حوارات سياسية.","Siyasi röportaj dizisi."],
+ "kJWUQ4mQX_8":["Political interview series.","Série d’entretiens politiques.","سلسلة حوارات سياسية.","Siyasi röportaj dizisi."],
+ "AIZK8vb_3OI":["Special interview.","Entretien spécial.","حوار خاص.","Özel röportaj."],
+ "ZL2hscYnstE":["Feature film trailer.","Bande‑annonce de long métrage.","إعلان فيلم روائي طويل.","Uzun metraj film fragmanı."],
+ "ctmLQRNlqgY":["Film excerpts.","Extraits du film.","مقتطفات من الفيلم.","Filmden kesitler."],
+ "XzBBP6LAfBM":["Trailer for the doc‑fiction by Elyes Baccar, Gaia Production.","Bande‑annonce de la docu‑fiction d’Elyes Baccar, Gaia Production.","إعلان الفيلم الوثائقي الروائي لإلياس بكار، Gaia Production.","Elyes Baccar’ın belgesel‑kurgusunun fragmanı, Gaia Production."],
+ "uGiBMuhi4zw":["TV programme promo.","Promo d’émission TV.","برومو لبرنامج تلفزيوني.","TV programı tanıtımı."],
+ "_sg6ML3NAmg":["Awareness campaign promo.","Promo de campagne de sensibilisation.","برومو حملة توعوية.","Farkındalık kampanyası tanıtımı."],
+ "8tcy97aIQjM":["Teasers for the drama series.","Teasers de la série.","مقاطع تشويقية للمسلسل.","Dizinin teaser’ları."],
+ "24w_z_xF3KA":["Channel sting for sports, 2018.","Habillage sport de la chaîne, 2018.","فاصل رياضي للقناة، 2018.","Kanal spor jeneriği, 2018."],
+ "_b-Yy45NvKM":["Documentary on Tunisia’s police and army special units, Elhiwar Ettounsi TV. Senior editor.","Documentaire sur les unités spéciales de la police et de l’armée tunisiennes, Elhiwar Ettounsi. Monteur senior.","وثائقي عن الوحدات الخاصة للشرطة والجيش التونسي، الحوار التونسي. مونتير أول.","Tunus polis ve ordu özel birlikleri belgeseli, Elhiwar Ettounsi. Kıdemli kurgucu."],
+ "_4bic9Lda_A":["Programme promo.","Promo d’émission.","برومو برنامج.","Program tanıtımı."],
+ "FnQV9xzweRY":["Web drama series promo.","Promo de web‑série.","برومو مسلسل ويب.","Web dizisi tanıtımı."],
+ "FjxA03EBdbY":["Event promo for Libya’s National Media Corporation.","Promo d’événement pour la NMC libyenne.","برومو فعالية للمؤسسة الوطنية للإعلام الليبية.","Libya Ulusal Medya Kurumu için etkinlik tanıtımı."],
+ "gOoiJ_VYnD4":["Programme promo.","Promo d’émission.","برومو برنامج.","Program tanıtımı."],
+ "mK25Vm-X2jw":["Forum promo for Libya’s National Media Corporation.","Promo du forum de la NMC libyenne.","برومو منتدى المؤسسة الوطنية للإعلام الليبية.","Libya Ulusal Medya Kurumu forum tanıtımı."],
+ "A6Anx8EEEc0":["Presentation film for Libya’s National Media Corporation.","Film de présentation pour la NMC libyenne.","فيلم تعريفي بالمؤسسة الوطنية للإعلام الليبية.","Libya Ulusal Medya Kurumu tanıtım filmi."],
+ "C1iqNMAh0AI":["Drama series promo, part 3.","Promo de série, partie 3.","برومو مسلسل، الجزء الثالث.","Dizi tanıtımı, 3. kısım."],
+ "cp6h2uBb8GE":["Programme promo.","Promo d’émission.","برومو برنامج.","Program tanıtımı."],
+ "cw7Ttp5OjI8":["Programme promo, second version.","Promo d’émission, deuxième version.","برومو برنامج، النسخة الثانية.","Program tanıtımı, ikinci versiyon."],
+ "NoxfRhcLRW4":["Programme promo.","Promo d’émission.","برومو برنامج.","Program tanıtımı."],
+ "fl2-Au6ZMm4":["Porsche Cayenne launch in Hammamet with Janet Jackson. Director and vision mixer.","Lancement du Porsche Cayenne à Hammamet avec Janet Jackson. Réalisateur et mélangeur.","إطلاق بورشه كايين في الحمامات بحضور جانيت جاكسون. مخرج ومشغّل مازج الصورة.","Hammamet’te Janet Jackson’lı Porsche Cayenne lansmanı. Yönetmen ve görüntü miksercisi."],
+ "hrDroUmjOEw":["Retail campaign spot.","Spot de campagne pour la grande distribution.","إعلان حملة تجارية.","Perakende kampanya reklamı."],
+ "5XH1OpnbUWQ":["Dealer promo film.","Film promotionnel concessionnaire.","فيلم ترويجي لوكيل سيارات.","Bayi tanıtım filmi."],
+ "kJd3D2EowC8":["Product report.","Reportage produit.","تقرير عن منتج.","Ürün röportajı."],
+ "qxBOzMYNh_M":["YouTube channel launch spot.","Spot de lancement de chaîne YouTube.","إعلان إطلاق قناة يوتيوب.","YouTube kanal lansman reklamı."],
+ "sjbCYFHc9Ss":["Contest winners film.","Film des gagnants du jeu concours.","فيلم الفائزين في المسابقة.","Yarışma kazananları filmi."],
+ "QFVPrYJkhbA":["Dealer promo film.","Film promotionnel concessionnaire.","فيلم ترويجي لوكيل سيارات.","Bayi tanıtım filmi."],
+ "8j-41yyYC5E":["Time‑lapse test with the kitesurf champion.","Test time‑lapse avec le champion de kitesurf.","تجربة تصوير متسارع مع بطل الكايت سيرف.","Kitesurf şampiyonuyla time‑lapse testi."],
+ "Fw-zswEiCmk":["Documentary on Libya’s independence.","Documentaire sur l’indépendance de la Libye.","وثائقي دولة الاستقلال.","Libya’nın bağımsızlığı belgeseli."],
+ "sV7vpPQu2-A":["Memories from the tournament.","Souvenirs du tournoi.","ذكريات من البطولة.","Turnuvadan anılar."],
+ "7rFqG7FeQlE":["Heritage documentary.","Documentaire patrimonial.","وثائقي تراثي: مآذن من ليبيا.","Miras belgeseli."],
+ "sjLvlEBAvlE":["Documentary on music and nature.","Documentaire sur la musique et la nature.","وثائقي عيون: الموسيقى دندنة الطبيعة.","Müzik ve doğa belgeseli."],
+ "Rlqzmb1XB0c":["Music video for Nawel Kraiem, Atlas Vision. Senior editor.","Clip pour Nawel Kraiem, Atlas Vision. Monteur senior.","كليب لنوال كريم، Atlas Vision. مونتير أول.","Nawel Kraiem için klip, Atlas Vision. Kıdemli kurgucu."],
+ "Km8_ssfj8rw":["Official music video.","Clip officiel.","الكليب الرسمي.","Resmî müzik videosu."],
+ "xJzz9h975Yg":["Visual piece documenting an unforgettable moment.","Création visuelle sur un moment inoubliable.","عمل بصري يوثّق لحظة لا تُنسى.","Unutulmaz bir anı belgeleyen görsel çalışma."],
+ "jqkNxfHi-N0":["Visual poem by poet Mahmoud Al‑Awami.","Poème visuel du poète Mahmoud Al‑Awami.","قصيدة مصوّرة للشاعر محمود العوامي.","Şair Mahmoud Al‑Awami’nin görsel şiiri."]
+};
+
+/* services: id -> { t:[4], d:[4], li:[[3]x4] } */
+window.SVC_TXT = {
+ "video-production":{t:["Video production and shooting","Production vidéo et tournage","الإنتاج المرئي والتصوير","Video prodüksiyon ve çekim"],d:["Studio, outdoor and event shoots, from pre‑production to delivery.","Tournages en studio, en extérieur et en événementiel, de la préproduction à la livraison.","تصوير في الاستوديو وفي الخارج وفي الفعاليات، من التحضير حتى التسليم.","Stüdyo, dış mekân ve etkinlik çekimleri; ön hazırlıktan teslimata."],li:[["Camera, lighting and audio setup","Multi‑camera productions","Podcasts and talk shows"],["Installation caméra, lumière et son","Productions multicaméras","Podcasts et talk‑shows"],["تجهيز الكاميرا والإضاءة والصوت","إنتاجات متعددة الكاميرات","بودكاست وبرامج حوارية"],["Kamera, ışık ve ses kurulumu","Çok kameralı yapımlar","Podcast ve talk show"]]},
+ "editing":{t:["Editing and post‑production","Montage et post‑production","المونتاج وما بعد الإنتاج","Kurgu ve post‑prodüksiyon"],d:["Senior editing for news, sport, programmes and documentaries, ready for broadcast or social.","Montage senior pour l’info, le sport, les émissions et les documentaires, prêt pour l’antenne ou les réseaux.","مونتاج احترافي للأخبار والرياضة والبرامج والوثائقيات، جاهز للبث أو لمواقع التواصل.","Haber, spor, program ve belgeseller için kıdemli kurgu; yayına veya sosyal medyaya hazır."],li:[["Broadcast‑ready masters","Social media versions","Narration and music editing"],["Masters prêts à diffuser","Versions pour les réseaux sociaux","Montage voix off et musique"],["نسخ نهائية جاهزة للبث","نسخ لمواقع التواصل","مونتاج التعليق الصوتي والموسيقى"],["Yayına hazır masterlar","Sosyal medya versiyonları","Dış ses ve müzik kurgusu"]]},
+ "color-motion":{t:["Colour grading and motion design","Étalonnage et motion design","تصحيح الألوان والموشن ديزاين","Renk düzenleme ve motion tasarım"],d:["A consistent look and branded graphics for every piece.","Un rendu cohérent et un habillage graphique pour chaque film.","هوية بصرية متناسقة ورسوميات خاصة لكل عمل.","Her iş için tutarlı görünüm ve markalı grafikler."],li:[["Colour correction and grading","Motion graphics and titles","Graphic design for social"],["Correction et étalonnage","Motion graphics et titres","Graphisme pour les réseaux"],["تصحيح الألوان وتدرّجها","رسوميات متحركة وعناوين","تصميم غرافيكي لمواقع التواصل"],["Renk düzeltme ve grading","Motion grafik ve jenerik","Sosyal medya için grafik tasarım"]]},
+ "promos":{t:["Promos and channel campaigns","Promos et campagnes de chaîne","البرومو وحملات القنوات","Tanıtımlar ve kanal kampanyaları"],d:["Promo producer for five TV channels: teasers, stings and campaigns that grow a channel’s audience.","Producteur de promos pour cinq chaînes : teasers, habillages et campagnes qui font grandir l’audience.","منتج برومو لخمس قنوات تلفزيونية: مقاطع تشويقية وفواصل وحملات تزيد جمهور القناة.","Beş TV kanalı için tanıtım yapımcısı: kanalın izleyicisini büyüten teaser, jenerik ve kampanyalar."],li:[["Programme and series promos","Channel idents and stings","Event and forum promos"],["Promos d’émissions et de séries","Identités et habillages de chaîne","Promos d’événements et de forums"],["برومو البرامج والمسلسلات","هوية القناة وفواصلها","برومو الفعاليات والمنتديات"],["Program ve dizi tanıtımları","Kanal kimliği ve jenerikler","Etkinlik ve forum tanıtımları"]]},
+ "commercials":{t:["Commercials and brand events","Publicités et événements de marque","الإعلانات وفعاليات العلامات التجارية","Reklamlar ve marka etkinlikleri"],d:["TV ads and event films for brands like Porsche, Coca‑Cola, Ooredoo and Carrefour.","Pubs TV et films d’événements pour Porsche, Coca‑Cola, Ooredoo ou Carrefour.","إعلانات تلفزيونية وأفلام فعاليات لعلامات مثل بورشه وكوكاكولا وأوريدو وكارفور.","Porsche, Coca‑Cola, Ooredoo ve Carrefour gibi markalar için TV reklamları ve etkinlik filmleri."],li:[["TV and online spots","Event directing and vision mixing","Product launches"],["Spots TV et web","Réalisation et mélange en direct","Lancements de produits"],["إعلانات تلفزيونية وإلكترونية","إخراج الفعاليات ومزج الصورة","إطلاق المنتجات"],["TV ve online reklamlar","Etkinlik yönetimi ve görüntü miksajı","Ürün lansmanları"]]},
+ "documentaries":{t:["Documentaries and drama","Documentaires et fiction","الوثائقيات والدراما","Belgesel ve dizi"],d:["Long‑form history, heritage and investigative films, doc‑fiction and series, including work for UNESCO.","Films d’histoire, de patrimoine et d’enquête, docu‑fictions et séries, dont des travaux pour l’UNESCO.","أفلام طويلة عن التاريخ والتراث والتحقيق، ووثائقي روائي ومسلسلات، منها أعمال لليونسكو.","UNESCO için yapılanlar dahil tarih, miras ve araştırma filmleri, belgesel‑kurgu ve diziler."],li:[["Doc‑fiction","Heritage and history films","Series editing"],["Docu‑fiction","Films d’histoire et de patrimoine","Montage de séries"],["وثائقي روائي","أفلام التاريخ والتراث","مونتاج المسلسلات"],["Belgesel‑kurgu","Tarih ve miras filmleri","Dizi kurgusu"]]},
+ "ai-content":{t:["AI‑driven content","Contenus avec l’IA","محتوى بالذكاء الاصطناعي","Yapay zekâ destekli içerik"],d:["AI video, photo and music built into a real production workflow for speed and new ideas.","Vidéo, photo et musique IA intégrées à un vrai flux de production, pour gagner en vitesse et en idées.","فيديو وصور وموسيقى بالذكاء الاصطناعي ضمن سير إنتاج حقيقي لمزيد من السرعة والأفكار.","Hız ve yeni fikirler için gerçek bir prodüksiyon akışına entegre YZ video, fotoğraf ve müzik."],li:[["AI video: Veo 3, Sora 2, Runway, Hailuo","AI images: Midjourney, Gemini, ChatGPT","AI music: Suno"],["Vidéo IA : Veo 3, Sora 2, Runway, Hailuo","Images IA : Midjourney, Gemini, ChatGPT","Musique IA : Suno"],["فيديو: Veo 3 وSora 2 وRunway وHailuo","صور: Midjourney وGemini وChatGPT","موسيقى: Suno"],["YZ video: Veo 3, Sora 2, Runway, Hailuo","YZ görsel: Midjourney, Gemini, ChatGPT","YZ müzik: Suno"]]},
+ "training":{t:["Post‑production training and consulting","Formation et conseil en post‑production","التدريب والاستشارات في ما بعد الإنتاج","Post‑prodüksiyon eğitimi ve danışmanlık"],d:["Apple Certified Trainer. I’ve trained the post‑production department of Libyan National TV.","Formateur certifié Apple. J’ai formé le service post‑production de la TV nationale libyenne.","مدرّب معتمد من Apple. درّبت قسم ما بعد الإنتاج في التلفزيون الوطني الليبي.","Apple Sertifikalı Eğitmen. Libya Ulusal TV’nin post‑prodüksiyon bölümünü eğittim."],li:[["Editing and workflow training","Post‑production department setup","Workflow audits"],["Formation au montage et aux flux","Mise en place d’un service post‑production","Audit des flux de travail"],["التدريب على المونتاج وسير العمل","تأسيس أقسام ما بعد الإنتاج","تدقيق سير العمل"],["Kurgu ve iş akışı eğitimi","Post‑prodüksiyon bölümü kurulumu","İş akışı denetimi"]]},
+ "music-production":{t:["Music production and arrangement","Production musicale et arrangement","الإنتاج الموسيقي والتوزيع","Müzik prodüksiyonu ve düzenleme"],d:["Original tracks and arrangements across genres, from idea to master.","Morceaux originaux et arrangements dans tous les styles, de l’idée au master.","مقطوعات أصلية وتوزيعات بمختلف الأنماط، من الفكرة إلى النسخة النهائية.","Fikirden mastera, her türde özgün parçalar ve düzenlemeler."],li:[["Original songs","Genre fusion","Arrangement"],["Chansons originales","Fusion des genres","Arrangement"],["أغانٍ أصلية","دمج الأنماط","توزيع موسيقي"],["Özgün şarkılar","Tür füzyonu","Düzenleme"]]},
+ "scoring":{t:["Film, series and game scoring","Musique de films, séries et jeux","موسيقى الأفلام والمسلسلات والألعاب","Film, dizi ve oyun müziği"],d:["Epic and emotional cues in the style of historical and drama soundtracks.","Thèmes épiques et émouvants dans l’esprit des bandes originales historiques et dramatiques.","مقاطع ملحمية وعاطفية بروح الموسيقى التصويرية التاريخية والدرامية.","Tarihî ve dram film müzikleri tarzında epik ve duygusal parçalar."],li:[["Main themes","Underscore","Trailer music"],["Thèmes principaux","Musique d’accompagnement","Musique de bande‑annonce"],["الموضوعات الرئيسية","موسيقى خلفية","موسيقى الإعلانات الترويجية"],["Ana temalar","Alt müzik","Fragman müziği"]]},
+ "covers":{t:["Covers and remixes","Reprises et remixes","إعادة توزيع وريمكس","Cover ve remiksler"],d:["A known song re‑imagined in a new genre or language.","Une chanson connue réinventée dans un autre style ou une autre langue.","أغنية معروفة بروح جديدة أو بلغة أخرى.","Bilinen bir şarkının yeni bir tür veya dilde yorumu."],li:[["Rock, metal, folk versions","Afro house remixes","Duet versions"],["Versions rock, metal, folk","Remixes afro house","Versions en duo"],["نسخ روك وميتال وفولك","ريمكس أفرو هاوس","نسخ دويتو"],["Rock, metal, folk versiyonlar","Afro house remiksler","Düet versiyonlar"]]},
+ "dj":{t:["DJ mixes and club tracks","DJ mixes et titres club","ميكسات دي جي ومقطوعات للنوادي","DJ mixleri ve kulüp parçaları"],d:["Deep, Afro and tech house sets for venues, brands and events.","Sets deep, afro et tech house pour lieux, marques et événements.","ميكسات ديب وأفرو وتك هاوس للأماكن والعلامات والفعاليات.","Mekânlar, markalar ve etkinlikler için deep, afro ve tech house setler."],li:[["Event DJ sets","Club edits","Extended mixes"],["DJ sets événementiels","Edits club","Versions longues"],["ميكسات للفعاليات","نسخ للنوادي","ميكسات ممتدة"],["Etkinlik DJ setleri","Kulüp edit’leri","Uzun mixler"]]},
+ "poetry":{t:["Poetry and lyrics to music","Poésie et textes en musique","الشعر والكلمات ملحّنة","Şiir ve sözlere müzik"],d:["Setting Arabic poetry or your lyrics to an original arrangement.","Mettre en musique la poésie arabe ou vos textes, sur un arrangement original.","تلحين الشعر العربي أو كلماتك بتوزيع أصلي.","Arap şiirini veya sözlerinizi özgün bir düzenlemeyle bestelemek."],li:[["Classical Arabic poetry","Spoken word","Lyric setting"],["Poésie arabe classique","Spoken word","Mise en musique de textes"],["الشعر العربي الفصيح","الإلقاء الشعري","تلحين الكلمات"],["Klasik Arap şiiri","Spoken word","Söz besteleme"]]}
+};
+
+/* skills: per language */
+window.SKILLS_TXT = [
+ [ // en
+  {t:"Post‑production", pills:["Video editing","Colour correction and grading","Motion design","Sound design and mixing","Graphic design","Post‑production supervision","Workflow management"]},
+  {t:"Production", pills:["Videography","Photography","Multi‑camera operation","Vision switching","Lighting","Audio recording","Technical setup","Event directing"]},
+  {t:"AI tools", pills:["Veo 3","Sora 2","Runway ML","Hailuo AI","Midjourney","Gemini","ChatGPT","Suno"]},
+  {t:"Software", pills:["Final Cut Pro (Apple Certified Trainer)","Microsoft Office"]},
+  {t:"Music", pills:["Music production","Arrangement and genre fusion","Mixing","DJing","Editing to rhythm"]},
+  {t:"Leadership and digital", pills:["Team leadership","Training and coaching","Studio management","Recruitment","Social media management","Storytelling and audience engagement","YouTube content strategy"]},
+  {t:"Languages", bars:[["Arabic","Native",100],["French","C2 · proficient",100],["English","C1 · proficient",85],["Turkish","A1 · basic",20]]},
+  {t:"Certifications and education", list:[["2013","Post‑production expert certification","ATAC, Tunisia"],["2012","TV promotion design","Al Jazeera Media Training Center, Qatar"],["2009","Apple Certified Trainer, Final Cut Pro","Apple, Tunisia"],["2007–2010","Audiovisual diploma, video editing","School of Arts and Decoration, Tunisia"],["2000–2004","English studies","Higher Institute of Languages, Tunisia"]]}
+ ],
+ [ // fr
+  {t:"Post‑production", pills:["Montage vidéo","Correction colorimétrique et étalonnage","Motion design","Sound design et mixage","Graphisme","Supervision de post‑production","Gestion des flux de travail"]},
+  {t:"Production", pills:["Vidéographie","Photographie","Tournage multicaméra","Mélange vidéo en direct","Lumière","Prise de son","Installation technique","Réalisation d’événements"]},
+  {t:"Outils d’IA", pills:["Veo 3","Sora 2","Runway ML","Hailuo AI","Midjourney","Gemini","ChatGPT","Suno"]},
+  {t:"Logiciels", pills:["Final Cut Pro (formateur certifié Apple)","Microsoft Office"]},
+  {t:"Musique", pills:["Production musicale","Arrangement et fusion des genres","Mixage","DJ","Montage en rythme"]},
+  {t:"Management et digital", pills:["Direction d’équipe","Formation et coaching","Gestion de studio","Recrutement","Gestion des réseaux sociaux","Storytelling et engagement du public","Stratégie de contenu YouTube"]},
+  {t:"Langues", bars:[["Arabe","Langue maternelle",100],["Français","C2 · courant",100],["Anglais","C1 · courant",85],["Turc","A1 · notions",20]]},
+  {t:"Certifications et formation", list:[["2013","Certification d’expert en post‑production","ATAC, Tunisie"],["2012","Conception de promos TV","Centre de formation d’Al Jazeera, Qatar"],["2009","Formateur certifié Apple, Final Cut Pro","Apple, Tunisie"],["2007–2010","Diplôme audiovisuel, montage vidéo","École des Arts et de la Décoration, Tunisie"],["2000–2004","Études d’anglais","Institut supérieur des langues, Tunisie"]]}
+ ],
+ [ // ar
+  {t:"ما بعد الإنتاج", pills:["مونتاج الفيديو","تصحيح الألوان وتدرّجها","الموشن ديزاين","تصميم الصوت والميكساج","التصميم الغرافيكي","الإشراف على ما بعد الإنتاج","إدارة سير العمل"]},
+  {t:"الإنتاج", pills:["التصوير المرئي","التصوير الفوتوغرافي","تشغيل الكاميرات المتعددة","مزج الصورة المباشر","الإضاءة","تسجيل الصوت","التجهيز التقني","إخراج الفعاليات"]},
+  {t:"أدوات الذكاء الاصطناعي", pills:["Veo 3","Sora 2","Runway ML","Hailuo AI","Midjourney","Gemini","ChatGPT","Suno"]},
+  {t:"البرمجيات", pills:["Final Cut Pro (مدرّب معتمد من Apple)","Microsoft Office"]},
+  {t:"الموسيقى", pills:["الإنتاج الموسيقي","التوزيع ودمج الأنماط","الميكساج","الدي جي","المونتاج على الإيقاع"]},
+  {t:"القيادة والرقمي", pills:["قيادة الفرق","التدريب والتوجيه","إدارة الاستوديو","التوظيف","إدارة مواقع التواصل","السرد وجذب الجمهور","استراتيجية محتوى يوتيوب"]},
+  {t:"اللغات", bars:[["العربية","اللغة الأم",100],["الفرنسية","C2 · متمكّن",100],["الإنجليزية","C1 · متمكّن",85],["التركية","A1 · مبتدئ",20]]},
+  {t:"الشهادات والتعليم", list:[["2013","شهادة خبير في ما بعد الإنتاج","ATAC، تونس"],["2012","تصميم البرومو التلفزيوني","مركز الجزيرة للتدريب الإعلامي، قطر"],["2009","مدرّب معتمد من Apple، Final Cut Pro","Apple، تونس"],["2007–2010","دبلوم سمعي بصري، مونتاج","مدرسة الفنون والزخرفة، تونس"],["2000–2004","دراسات في اللغة الإنجليزية","المعهد العالي للغات، تونس"]]}
+ ],
+ [ // tr
+  {t:"Post‑prodüksiyon", pills:["Video kurgu","Renk düzeltme ve grading","Motion tasarım","Ses tasarımı ve miks","Grafik tasarım","Post‑prodüksiyon süpervizörlüğü","İş akışı yönetimi"]},
+  {t:"Prodüksiyon", pills:["Videografi","Fotoğrafçılık","Çok kameralı çekim","Canlı görüntü miksajı","Işık","Ses kaydı","Teknik kurulum","Etkinlik yönetimi"]},
+  {t:"Yapay zekâ araçları", pills:["Veo 3","Sora 2","Runway ML","Hailuo AI","Midjourney","Gemini","ChatGPT","Suno"]},
+  {t:"Yazılım", pills:["Final Cut Pro (Apple Sertifikalı Eğitmen)","Microsoft Office"]},
+  {t:"Müzik", pills:["Müzik prodüksiyonu","Düzenleme ve tür füzyonu","Miks","DJ’lik","Ritme göre kurgu"]},
+  {t:"Liderlik ve dijital", pills:["Ekip liderliği","Eğitim ve koçluk","Stüdyo yönetimi","İşe alım","Sosyal medya yönetimi","Hikâye anlatımı ve izleyici etkileşimi","YouTube içerik stratejisi"]},
+  {t:"Diller", bars:[["Arapça","Ana dil",100],["Fransızca","C2 · ileri",100],["İngilizce","C1 · ileri",85],["Türkçe","A1 · başlangıç",20]]},
+  {t:"Sertifikalar ve eğitim", list:[["2013","Post‑prodüksiyon uzmanlık sertifikası","ATAC, Tunus"],["2012","TV tanıtım tasarımı","Al Jazeera Medya Eğitim Merkezi, Katar"],["2009","Apple Sertifikalı Eğitmen, Final Cut Pro","Apple, Tunus"],["2007–2010","Görsel‑işitsel diploma, video kurgu","Sanat ve Dekorasyon Okulu, Tunus"],["2000–2004","İngilizce eğitimi","Yüksek Diller Enstitüsü, Tunus"]]}
+ ]
+];
+
+/* career: shared years + ids, per-language role/company/bullets */
+window.CAREER_BASE = [
+ {y:"2025 – {now}", ids:["nTpPZXjRWQo","mMstNNqO7vs"]},
+ {y:"2023 – 2025", ids:["FjxA03EBdbY","mK25Vm-X2jw","A6Anx8EEEc0"]},
+ {y:"2023", ids:["_b-Yy45NvKM"]},
+ {y:"2023", ids:["2ZL3jqjBbxk","9dWPzUXUvcw","lKywBacc6-U"]},
+ {y:"2021", ids:["_sg6ML3NAmg"]},
+ {y:"2019 – 2021", ids:["uGiBMuhi4zw","8tcy97aIQjM"]},
+ {y:"2015 – 2021", ids:["24w_z_xF3KA","Fw-zswEiCmk","7rFqG7FeQlE"]},
+ {y:"2015 – 2017", ids:[]},
+ {y:"2014 – 2015", ids:[]},
+ {y:"2014", ids:["XzBBP6LAfBM"]},
+ {y:"2014", ids:["Rlqzmb1XB0c","hrDroUmjOEw","lGTjzleNCZ0","MLEZfCrlxjk"]},
+ {y:"2013", ids:[]},
+ {y:"2012 – 2013", ids:["qxBOzMYNh_M","sjbCYFHc9Ss","cRrhuJ-hF-s","8j-41yyYC5E"]},
+ {y:"2012 – 2013", ids:["InpZy933TaY","PF1FtNIucec"]},
+ {y:"2010 – 2013", ids:["fl2-Au6ZMm4","6d1t4H6Qdng"]},
+ {y:"2010 – 2011", ids:["ctmLQRNlqgY","kJd3D2EowC8"]}
+];
+window.CAREER_TXT = [
+ [ // en
+  ["Multimedia Producer & AI‑Driven Content Creator","Al Qatiba Production, Tunisia",["Shooting for studio, outdoor and event productions, including multi‑camera","Editing for broadcast, digital and social platforms; graphics and motion design","Full production workflow, from pre‑production to delivery","AI video (Veo 3, Sora 2, Runway, Hailuo), AI images (Midjourney, Gemini, ChatGPT) and AI music (Suno)"]],
+  ["Post‑Production Trainer","Libyan National TV, Libya",["Trained the post‑production department","Created news segments and interviews with journalists","Designed and directed promo campaigns for the channel"]],
+  ["Senior Video Editor","Elhiwar Ettounsi TV, Tunis",["Edited the documentary Unités Spéciales on Tunisia’s police and army, shaping the story through editing, narration and music"]],
+  ["Music producer, as Mr.B","Chillout Studio Lab",["Launched a music channel with house mixes, later cinematic scores, fusion and AI‑assisted covers","Yorgun Yıllarım passed 100,000 views in 2025"]],
+  ["Digital Producer","TRT World Forum, Türkiye",["Developed and produced original YouTube content","Led multimedia projects from idea to post‑production","Created social media campaigns around current trends"]],
+  ["Promo Producer & Video Editor","Salam TV, Istanbul",["Senior editor for programmes, sport and documentaries","Promo producer"]],
+  ["Promo Producer & Video Editor","Alnabaa TV, Türkiye and Libya",["Senior editor for news, sport and documentaries","Promo producer"]],
+  ["Promo Producer & Video Editor","Libya Panorama TV, Libya",["Senior editor for news, sport and documentaries","Promo producer"]],
+  ["Promo Producer & Video Editor","Art Production, Libya",["Senior editor for news, sport and documentaries","Promo producer"]],
+  ["Senior Video Editor","Gaia Production, Tunisia",["Doc‑fictions Cairo 30th and Lost in Tunisia, directed by Elyes Baccar"]],
+  ["Senior Video Editor","Atlas Vision, Tunisia",["Music video Ala Jalek for Nawel Kraiem","Carrefour Market TV ad and Ooredoo branding films","Short film Foutaise and the Ettakatol election campaign"]],
+  ["Post‑Producer","Dhafer Youssef, international Sufi jazz artist",["Post‑production for concerts and tours, cutting to the music"]],
+  ["Studio Manager","Voxmedia | MyEasyMovie, Tunisia and France",["Editor, graphic designer, colourist and sound mixer","Ran the Tunis studio: staff, recruitment, purchasing and training","Clients included L’Oréal, JVC, Kiri, Michelin, Motul, Carrefour and Charal"]],
+  ["Post‑Production Manager","Tunisia World TV, Tunisia",["Video editor, colourist and vision switcher","IT and master control room manager","Head of the post‑production department"]],
+  ["Video Editor & Director","Ulysson Production, Tunisia",["Two documentaries for UNESCO by Catherine Ecolivet; Think Tunisia for the Ministry of Industry","Hidden Camera TV show with Raouf Kouka","Ads for Coca‑Cola, Activia, Président and Tunisiana; Porsche Cayenne and Panamera campaigns","Directed and vision‑mixed events for Porsche (with Janet Jackson), Orange, KIA and the African Development Bank"]],
+  ["Post‑Production Manager","Cometik, France and Tunisia",["Video editor, colourist and sound mixer","Supervised production workflows"]]
+ ],
+ [ // fr
+  ["Producteur multimédia & créateur de contenus IA","Al Qatiba Production, Tunisie",["Tournages en studio, en extérieur et en événementiel, y compris multicaméra","Montage pour l’antenne, le digital et les réseaux sociaux ; graphisme et motion design","Gestion complète de la production, de la préproduction à la livraison","Vidéo IA (Veo 3, Sora 2, Runway, Hailuo), images IA (Midjourney, Gemini, ChatGPT) et musique IA (Suno)"]],
+  ["Formateur en post‑production","TV nationale libyenne, Libye",["Formation du service post‑production","Réalisation de sujets d’info et d’entretiens avec les journalistes","Conception et réalisation de campagnes promotionnelles pour la chaîne"]],
+  ["Monteur senior","Elhiwar Ettounsi TV, Tunis",["Montage du documentaire Unités Spéciales sur la police et l’armée tunisiennes, en construisant le récit par le montage, la narration et la musique"]],
+  ["Producteur musical, sous le nom de Mr.B","Chillout Studio Lab",["Lancement d’une chaîne musicale avec des mixes house, puis des musiques de films, de la fusion et des reprises assistées par IA","Yorgun Yıllarım a dépassé 100 000 vues en 2025"]],
+  ["Producteur digital","TRT World Forum, Turquie",["Création et production de contenus YouTube originaux","Pilotage de projets multimédias, de l’idée à la post‑production","Campagnes réseaux sociaux en phase avec l’actualité"]],
+  ["Producteur de promos & monteur","Salam TV, Istanbul",["Monteur senior pour les émissions, le sport et les documentaires","Producteur de promos"]],
+  ["Producteur de promos & monteur","Alnabaa TV, Turquie et Libye",["Monteur senior pour l’info, le sport et les documentaires","Producteur de promos"]],
+  ["Producteur de promos & monteur","Libya Panorama TV, Libye",["Monteur senior pour l’info, le sport et les documentaires","Producteur de promos"]],
+  ["Producteur de promos & monteur","Art Production, Libye",["Monteur senior pour l’info, le sport et les documentaires","Producteur de promos"]],
+  ["Monteur senior","Gaia Production, Tunisie",["Docu‑fictions Cairo 30th et Lost in Tunisia, réalisées par Elyes Baccar"]],
+  ["Monteur senior","Atlas Vision, Tunisie",["Clip Ala Jalek de Nawel Kraiem","Pub TV Carrefour Market et films de marque Ooredoo","Court métrage Foutaise et campagne électorale d’Ettakatol"]],
+  ["Post‑producteur","Dhafer Youssef, artiste international de jazz soufi",["Post‑production de concerts et de tournées, montés au rythme de la musique"]],
+  ["Directeur de studio","Voxmedia | MyEasyMovie, Tunisie et France",["Monteur, graphiste, étalonneur et mixeur","Direction du studio de Tunis : personnel, recrutement, achats et formation","Clients : L’Oréal, JVC, Kiri, Michelin, Motul, Carrefour et Charal"]],
+  ["Directeur de post‑production","Tunisia World TV, Tunisie",["Monteur, étalonneur et mélangeur vidéo","Responsable informatique et régie finale","Chef du service post‑production"]],
+  ["Monteur & réalisateur","Ulysson Production, Tunisie",["Deux documentaires pour l’UNESCO de Catherine Ecolivet ; Think Tunisia pour le ministère de l’Industrie","Émission Caméra cachée avec Raouf Kouka","Pubs Coca‑Cola, Activia, Président et Tunisiana ; campagnes Porsche Cayenne et Panamera","Réalisation et mélange d’événements pour Porsche (avec Janet Jackson), Orange, KIA et la Banque africaine de développement"]],
+  ["Directeur de post‑production","Cometik, France et Tunisie",["Monteur, étalonneur et mixeur","Supervision des flux de production"]]
+ ],
+ [ // ar
+  ["منتج وسائط متعددة وصانع محتوى بالذكاء الاصطناعي","الكتيبة للإنتاج، تونس",["تصوير في الاستوديو وفي الخارج وفي الفعاليات، بما في ذلك الكاميرات المتعددة","مونتاج للبث والمنصات الرقمية ومواقع التواصل، مع الرسوميات والموشن","إدارة سير الإنتاج كاملاً من التحضير حتى التسليم","فيديو بالذكاء الاصطناعي (Veo 3 وSora 2 وRunway وHailuo)، وصور (Midjourney وGemini وChatGPT)، وموسيقى (Suno)"]],
+  ["مدرّب ما بعد الإنتاج","التلفزيون الوطني الليبي، ليبيا",["تدريب قسم ما بعد الإنتاج","إنجاز تقارير إخبارية وحوارات مع الصحفيين","تصميم وإخراج حملات ترويجية للقناة"]],
+  ["مونتير أول","قناة الحوار التونسي، تونس",["مونتاج الفيلم الوثائقي «الوحدات الخاصة» عن الشرطة والجيش التونسي، وبناء السرد عبر المونتاج والتعليق والموسيقى"]],
+  ["منتج موسيقي باسم Mr.B","Chillout Studio Lab",["إطلاق قناة موسيقية بميكسات هاوس، ثم موسيقى تصويرية وفيوجن وإعادة توزيع بالذكاء الاصطناعي","تجاوزت أغنية Yorgun Yıllarım مئة ألف مشاهدة في 2025"]],
+  ["منتج رقمي","منتدى TRT World، تركيا",["تطوير وإنتاج محتوى أصلي على يوتيوب","قيادة مشاريع الوسائط المتعددة من الفكرة حتى ما بعد الإنتاج","حملات على مواقع التواصل تواكب الأحداث"]],
+  ["منتج برومو ومونتير","قناة سلام، إسطنبول",["مونتير أول للبرامج والرياضة والوثائقيات","منتج برومو"]],
+  ["منتج برومو ومونتير","قناة النبأ، تركيا وليبيا",["مونتير أول للأخبار والرياضة والوثائقيات","منتج برومو"]],
+  ["منتج برومو ومونتير","قناة ليبيا بانوراما، ليبيا",["مونتير أول للأخبار والرياضة والوثائقيات","منتج برومو"]],
+  ["منتج برومو ومونتير","Art Production، ليبيا",["مونتير أول للأخبار والرياضة والوثائقيات","منتج برومو"]],
+  ["مونتير أول","Gaia Production، تونس",["الفيلمان الوثائقيان الروائيان Cairo 30th وLost in Tunisia من إخراج إلياس بكار"]],
+  ["مونتير أول","Atlas Vision، تونس",["كليب «على جالك» لنوال كريم","إعلان كارفور ماركت وأفلام الهوية لأوريدو","الفيلم القصير Foutaise والحملة الانتخابية لحزب التكتل"]],
+  ["منتج ما بعد الإنتاج","ظافر يوسف، فنان جاز صوفي عالمي",["ما بعد إنتاج الحفلات والجولات بمونتاج يتبع إيقاع الموسيقى"]],
+  ["مدير استوديو","Voxmedia | MyEasyMovie، تونس وفرنسا",["مونتير ومصمم غرافيك وملوّن ومهندس ميكساج","إدارة استوديو تونس: الموظفون والتوظيف والمشتريات والتدريب","من العملاء: لوريال وJVC وكيري وميشلان وموتول وكارفور وشارال"]],
+  ["مدير ما بعد الإنتاج","Tunisia World TV، تونس",["مونتير وملوّن ومشغّل مازج الصورة","مسؤول تقنية المعلومات وغرفة التحكم الرئيسية","رئيس قسم ما بعد الإنتاج"]],
+  ["مونتير ومخرج","Ulysson Production، تونس",["وثائقيان لليونسكو من إنجاز كاترين إيكوليفيه؛ وفيلم Think Tunisia لوزارة الصناعة","برنامج الكاميرا الخفية مع رؤوف كوكة","إعلانات كوكاكولا وأكتيفيا وبريزيدان وتونيزيانا؛ وحملات بورشه كايين وباناميرا","إخراج ومزج فعاليات بورشه (بحضور جانيت جاكسون) وأورنج وكيا والبنك الأفريقي للتنمية"]],
+  ["مدير ما بعد الإنتاج","Cometik، فرنسا وتونس",["مونتير وملوّن ومهندس ميكساج","الإشراف على سير الإنتاج"]]
+ ],
+ [ // tr
+  ["Multimedya Yapımcısı & YZ İçerik Üreticisi","Al Qatiba Production, Tunus",["Stüdyo, dış mekân ve etkinlik çekimleri, çok kameralı dahil","Yayın, dijital ve sosyal medya için kurgu; grafik ve motion tasarım","Ön hazırlıktan teslimata tüm prodüksiyon akışı","YZ video (Veo 3, Sora 2, Runway, Hailuo), YZ görsel (Midjourney, Gemini, ChatGPT) ve YZ müzik (Suno)"]],
+  ["Post‑Prodüksiyon Eğitmeni","Libya Ulusal TV, Libya",["Post‑prodüksiyon bölümünü eğitti","Gazetecilerle haber bölümleri ve röportajlar hazırladı","Kanal için tanıtım kampanyaları tasarlayıp yönetti"]],
+  ["Kıdemli Kurgucu","Elhiwar Ettounsi TV, Tunus",["Tunus polisi ve ordusu üzerine Unités Spéciales belgeselini kurguladı; hikâyeyi kurgu, anlatım ve müzikle kurdu"]],
+  ["Mr.B adıyla müzik yapımcısı","Chillout Studio Lab",["House mixleriyle bir müzik kanalı başlattı; ardından sinematik müzikler, füzyon ve YZ destekli cover’lar","Yorgun Yıllarım 2025’te 100.000 izlenmeyi geçti"]],
+  ["Dijital Yapımcı","TRT World Forum, Türkiye",["Özgün YouTube içerikleri geliştirip üretti","Multimedya projelerini fikirden post‑prodüksiyona yönetti","Güncel trendlere uygun sosyal medya kampanyaları hazırladı"]],
+  ["Tanıtım Yapımcısı & Kurgucu","Salam TV, İstanbul",["Program, spor ve belgeseller için kıdemli kurgucu","Tanıtım yapımcısı"]],
+  ["Tanıtım Yapımcısı & Kurgucu","Alnabaa TV, Türkiye ve Libya",["Haber, spor ve belgeseller için kıdemli kurgucu","Tanıtım yapımcısı"]],
+  ["Tanıtım Yapımcısı & Kurgucu","Libya Panorama TV, Libya",["Haber, spor ve belgeseller için kıdemli kurgucu","Tanıtım yapımcısı"]],
+  ["Tanıtım Yapımcısı & Kurgucu","Art Production, Libya",["Haber, spor ve belgeseller için kıdemli kurgucu","Tanıtım yapımcısı"]],
+  ["Kıdemli Kurgucu","Gaia Production, Tunus",["Elyes Baccar’ın yönettiği Cairo 30th ve Lost in Tunisia belgesel‑kurguları"]],
+  ["Kıdemli Kurgucu","Atlas Vision, Tunus",["Nawel Kraiem için Ala Jalek klibi","Carrefour Market TV reklamı ve Ooredoo marka filmleri","Foutaise kısa filmi ve Ettakatol seçim kampanyası"]],
+  ["Post‑Prodüktör","Dhafer Youssef, uluslararası Sufi caz sanatçısı",["Konser ve turnelerin post‑prodüksiyonu, müziğin ritmine göre kurgu"]],
+  ["Stüdyo Müdürü","Voxmedia | MyEasyMovie, Tunus ve Fransa",["Kurgucu, grafik tasarımcı, renk uzmanı ve ses miksercisi","Tunus stüdyosunu yönetti: personel, işe alım, satın alma ve eğitim","Müşteriler: L’Oréal, JVC, Kiri, Michelin, Motul, Carrefour ve Charal"]],
+  ["Post‑Prodüksiyon Müdürü","Tunisia World TV, Tunus",["Kurgucu, renk uzmanı ve görüntü miksercisi","BT ve ana kontrol odası sorumlusu","Post‑prodüksiyon bölüm başkanı"]],
+  ["Kurgucu & Yönetmen","Ulysson Production, Tunus",["Catherine Ecolivet’in UNESCO için iki belgeseli; Sanayi Bakanlığı için Think Tunisia","Raouf Kouka ile Gizli Kamera programı","Coca‑Cola, Activia, Président ve Tunisiana reklamları; Porsche Cayenne ve Panamera kampanyaları","Porsche (Janet Jackson’lı), Orange, KIA ve Afrika Kalkınma Bankası etkinliklerinin yönetimi ve görüntü miksajı"]],
+  ["Post‑Prodüksiyon Müdürü","Cometik, Fransa ve Tunus",["Kurgucu, renk uzmanı ve ses miksercisi","Prodüksiyon iş akışlarını denetledi"]]
+ ]
+];
+
+window.UI.headline = [
+ ["Videographer","AI Tech Lead","Digital Producer","Head of Post‑Production","Certified Trainer"],
+ ["Vidéaste","Responsable technique IA","Producteur digital","Chef de la post‑production","Formateur certifié"],
+ ["مصوّر فيديو","قائد تقني في الذكاء الاصطناعي","منتج رقمي","رئيس قسم ما بعد الإنتاج","مدرّب معتمد"],
+ ["Videograf","Yapay Zekâ Teknik Lideri","Dijital Yapımcı","Post‑Prodüksiyon Şefi","Sertifikalı Eğitmen"]
+];
+
 /* ---------- data ---------- */
 const CATS = {
   tv:    {grp:"video", name:"TV Programmes & Series",  short:"TV",     c:"#4aa3f0", g:"linear-gradient(135deg,#06142a,#0f4a86 55%,#4aa3f0)", glyph:"▣"},
@@ -548,39 +923,24 @@ const ICONS = {
  disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/>',
  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>'
 };
-const SKILLS = [
- {t:"Post‑production", pills:["Video editing","Colour correction and grading","Motion design","Sound design and mixing","Graphic design","Post‑production supervision","Workflow management"]},
- {t:"Production", pills:["Videography","Photography","Multi‑camera operation","Vision switching","Lighting","Audio recording","Technical setup","Event directing"]},
- {t:"AI tools", pills:["Veo 3","Sora 2","Runway ML","Hailuo AI","Midjourney","Gemini","ChatGPT","Suno"]},
- {t:"Software", pills:["Final Cut Pro (Apple Certified Trainer)","Microsoft Office"]},
- {t:"Music", pills:["Music production","Arrangement and genre fusion","Mixing","DJing","Editing to rhythm"]},
- {t:"Leadership and digital", pills:["Team leadership","Training and coaching","Studio management","Recruitment","Social media management","Storytelling and audience engagement","YouTube content strategy"]},
- {t:"Languages", bars:[["Arabic","Native",100],["French","C2 · proficient",100],["English","C1 · proficient",85],["Turkish","A1 · basic",20]]},
- {t:"Certifications and education", list:[
-   ["2013","Post‑production expert certification","ATAC, Tunisia"],
-   ["2012","TV promotion design","Al Jazeera Media Training Center, Qatar"],
-   ["2009","Apple Certified Trainer, Final Cut Pro","Apple, Tunisia"],
-   ["2007–2010","Audiovisual diploma, video editing","School of Arts and Decoration, Tunisia"],
-   ["2000–2004","English studies","Higher Institute of Languages, Tunisia"]]}
-];
-const CAREER = [
- {y:"2025 – now", r:"Multimedia Producer & AI‑Driven Content Creator", t:"Al Qatiba Production, Tunisia", li:["Shooting for studio, outdoor and event productions, including multi‑camera","Editing for broadcast, digital and social platforms; graphics and motion design","Full production workflow, from pre‑production to delivery","AI video (Veo 3, Sora 2, Runway, Hailuo), AI images (Midjourney, Gemini, ChatGPT) and AI music (Suno)"], ids:["nTpPZXjRWQo","mMstNNqO7vs"]},
- {y:"2023 – 2025", r:"Post‑Production Trainer", t:"Libyan National TV, Libya", li:["Trained the post‑production department","Created news segments and interviews with journalists","Designed and directed promo campaigns for the channel"], ids:["FjxA03EBdbY","mK25Vm-X2jw","A6Anx8EEEc0"]},
- {y:"2023", r:"Senior Video Editor", t:"Elhiwar Ettounsi TV, Tunis", li:["Edited the documentary Unités Spéciales on Tunisia's police and army, shaping the story through editing, narration and music"], ids:["_b-Yy45NvKM"]},
- {y:"2023", r:"Music producer, as Mr.B", t:"Chillout Studio Lab", li:["Launched a music channel with house mixes, later cinematic scores, fusion and AI‑assisted covers","Yorgun Yıllarım passed 100,000 views in 2025"], ids:["2ZL3jqjBbxk","9dWPzUXUvcw","lKywBacc6-U"]},
- {y:"2021", r:"Digital Producer", t:"TRT World Forum, Türkiye", li:["Developed and produced original YouTube content","Led multimedia projects from idea to post‑production","Created social media campaigns around current trends"], ids:["_sg6ML3NAmg"]},
- {y:"2019 – 2021", r:"Promo Producer & Video Editor", t:"Salam TV, Istanbul", li:["Senior editor for programmes, sport and documentaries","Promo producer"], ids:["uGiBMuhi4zw","8tcy97aIQjM"]},
- {y:"2015 – 2021", r:"Promo Producer & Video Editor", t:"Alnabaa TV, Türkiye and Libya", li:["Senior editor for news, sport and documentaries","Promo producer"], ids:["24w_z_xF3KA","Fw-zswEiCmk","7rFqG7FeQlE"]},
- {y:"2015 – 2017", r:"Promo Producer & Video Editor", t:"Libya Panorama TV, Libya", li:["Senior editor for news, sport and documentaries","Promo producer"], ids:[]},
- {y:"2014 – 2015", r:"Promo Producer & Video Editor", t:"Art Production, Libya", li:["Senior editor for news, sport and documentaries","Promo producer"], ids:[]},
- {y:"2014", r:"Senior Video Editor", t:"Gaia Production, Tunisia", li:["Doc‑fictions Cairo 30th and Lost in Tunisia, directed by Elyes Baccar"], ids:["XzBBP6LAfBM"]},
- {y:"2014", r:"Senior Video Editor", t:"Atlas Vision, Tunisia", li:["Music video Ala Jalek for Nawel Kraiem","Carrefour Market TV ad and Ooredoo branding films","Short film Foutaise and the Ettakatol election campaign"], ids:["Rlqzmb1XB0c","hrDroUmjOEw","lGTjzleNCZ0","MLEZfCrlxjk"]},
- {y:"2013", r:"Post‑Producer", t:"Dhafer Youssef, international Sufi jazz artist", li:["Post‑production for concerts and tours, cutting to the music"], ids:[]},
- {y:"2012 – 2013", r:"Studio Manager", t:"Voxmedia | MyEasyMovie, Tunisia and France", li:["Editor, graphic designer, colourist and sound mixer","Ran the Tunis studio: staff, recruitment, purchasing and training","Clients included L'Oréal, JVC, Kiri, Michelin, Motul, Carrefour and Charal"], ids:["qxBOzMYNh_M","sjbCYFHc9Ss","cRrhuJ-hF-s","8j-41yyYC5E"]},
- {y:"2012 – 2013", r:"Post‑Production Manager", t:"Tunisia World TV, Tunisia", li:["Video editor, colourist and vision switcher","IT and master control room manager","Head of the post‑production department"], ids:["InpZy933TaY","PF1FtNIucec"]},
- {y:"2010 – 2013", r:"Video Editor & Director", t:"Ulysson Production, Tunisia", li:["Two documentaries for UNESCO by Catherine Ecolivet; Think Tunisia for the Ministry of Industry","Hidden Camera TV show with Raouf Kouka","Ads for Coca‑Cola, Activia, Président and Tunisiana; Porsche Cayenne and Panamera campaigns","Directed and vision‑mixed events for Porsche (with Janet Jackson), Orange, KIA and the African Development Bank"], ids:["fl2-Au6ZMm4","6d1t4H6Qdng"]},
- {y:"2010 – 2011", r:"Post‑Production Manager", t:"Cometik, France and Tunisia", li:["Video editor, colourist and sound mixer","Supervised production workflows"], ids:["ctmLQRNlqgY","kJd3D2EowC8"]}
-];
+
+/* ---------- language ---------- */
+const UI=window.UI;
+let L=0;
+const LC=()=>LANGS[L];
+const pick=v=>Array.isArray(v)&&v.length===4?v[L]:v;
+function T(path){
+  const [k,...rest]=path.split(".");
+  let v=UI[k];
+  if(Array.isArray(v)) v=v[L]; else { for(const p of rest.splice(0)) v=v[p]; v=pick(v); }
+  for(const p of rest) v=v[p];
+  return v;
+}
+const isRtl=()=>LC()==="ar";
+const catName=k=>CAT_TXT[k][L][0], catShort=k=>CAT_TXT[k][L][1];
+const grpName=g=>UI.groups[g][L];
+const desc=w=>(DESC[w.id]||[])[L]||w.d;
+const svcTxt=id=>{const s=SVC_TXT[id];return {t:s.t[L],d:s.d[L],li:s.li[L]}};
 
 /* ---------- covers ---------- */
 function wave(seed){
@@ -590,36 +950,53 @@ function wave(seed){
   for(let i=0;i<n;i++){const h=10+rnd()*78*Math.sin(Math.PI*(i+.5)/n)+rnd()*10; r+=`<rect x="${i*2.27+.3}" y="${100-h}" width="1.5" height="${h}" rx=".7" fill="#fff"/>`}
   return `<svg class="wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`;
 }
+const WAVES={};
+const waveOf=id=>WAVES[id]||(WAVES[id]=wave(id));
 const playIcon = `<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>`;
 const thumb = id => `<img class="thumb" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
-const cover = w => {const c=CATS[w.cat];return `<div class="cover" style="--g:${c.g}"><span class="glyph" aria-hidden="true">${c.glyph}</span>${wave(w.id)}${thumb(w.id)}<span class="tag">${c.short}</span><span class="yr">${w.y}</span>${playIcon}</div>`};
-const card = w => `<a class="card" style="--c:${CATS[w.cat].c}" href="${yt(w.id)}" target="_blank" rel="noopener" aria-label="${esc(w.t)}, watch on YouTube">${cover(w)}
-  <div class="body"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="meta"><span>${w.len}</span><span>${fmt(w.v)} views</span></div></div></a>`;
+const cover = w => {const c=CATS[w.cat];return `<div class="cover" dir="ltr" style="--g:${c.g}"><span class="glyph" aria-hidden="true">${c.glyph}</span>${waveOf(w.id)}${thumb(w.id)}<span class="tag">${esc(catShort(w.cat))}</span><span class="yr">${w.y}</span>${playIcon}</div>`};
+const card = w => `<a class="card" style="--c:${CATS[w.cat].c}" href="${yt(w.id)}" target="_blank" rel="noopener" aria-label="${esc(w.t)}, ${esc(T("watchOn"))}">${cover(w)}
+  <div class="body"><h3 dir="auto">${esc(w.t)}</h3><p>${esc(desc(w))}</p><div class="meta"><span class="ltr">${w.len}</span><span>${fmt(w.v)} ${T("views")}</span></div></div></a>`;
 
 /* ---------- nav ---------- */
-const NAV = [
- {k:"home", t:"Home"},
- {k:"portfolio", t:"Portfolio", sub:()=>[
-   ...["video","music"].flatMap(g=>[{grp:GROUPS[g]},{h:"portfolio-"+g,t:"All "+GROUPS[g].toLowerCase(),n:WORK.filter(w=>grpOf(w)===g).length},
-     ...catsOf(g).map(k=>({h:"portfolio-"+k,t:CATS[k].name,n:WORK.filter(w=>w.cat===k).length}))])]},
- {k:"services", t:"Services", sub:()=>SERVICES.flatMap(s=>[{grp:GROUPS[s.grp]},...s.items.map(i=>({h:"services-"+i.id,t:i.t}))])},
- {k:"skills", t:"Skills"},
- {k:"career", t:"Career"},
- {k:"contact", t:"Contact"}
-];
 const caret='<svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 3.5 3 3 3-3"/></svg>';
-const subHtml = sub => sub().map(s=>s.grp?`<div class="grp">${s.grp}</div>`:`<a href="#${s.h}">${esc(s.t)}${s.n!=null?`<span class="n">${s.n}</span>`:""}</a>`).join("");
-document.getElementById("menu").innerHTML = NAV.map(n=>`<li><a href="#${n.k}" data-nav="${n.k}">${n.t}${n.sub?caret:""}</a>${n.sub?`<div class="sub">${subHtml(n.sub)}</div>`:""}</li>`).join("");
-document.getElementById("mobileInner").innerHTML = NAV.map(n=>`<a href="#${n.k}">${n.t}</a>${n.sub?`<div class="kids">${n.sub().filter(s=>!s.grp).map(s=>`<a href="#${s.h}">${esc(s.t)}</a>`).join("")}</div>`:""}`).join("");
+const NAVK=["home","portfolio","services","skills","career","contact"];
+const navSub={
+  portfolio:()=>["video","music"].flatMap(g=>[{grp:grpName(g)},{h:"portfolio-"+g,t:UI.allOf[g][L],n:WORK.filter(w=>grpOf(w)===g).length},
+     ...catsOf(g).map(k=>({h:"portfolio-"+k,t:catName(k),n:WORK.filter(w=>w.cat===k).length}))]),
+  services:()=>SERVICES.flatMap(s=>[{grp:grpName(s.grp)},...s.items.map(i=>({h:"services-"+i.id,t:svcTxt(i.id).t}))])
+};
+const subHtml = sub => sub().map(s=>s.grp?`<div class="grp">${esc(s.grp)}</div>`:`<a href="#${s.h}">${esc(s.t)}${s.n!=null?`<span class="n">${s.n}</span>`:""}</a>`).join("");
+function renderNav(){
+  document.getElementById("menu").innerHTML = NAVK.map(k=>{const sub=navSub[k];return `<li><a href="#${k}" data-nav="${k}">${UI.nav[k][L]}${sub?caret:""}</a>${sub?`<div class="sub">${subHtml(sub)}</div>`:""}</li>`}).join("");
+  document.getElementById("mobileInner").innerHTML = NAVK.map(k=>{const sub=navSub[k];return `<a href="#${k}">${UI.nav[k][L]}</a>${sub?`<div class="kids">${sub().filter(s=>!s.grp).map(s=>`<a href="#${s.h}">${esc(s.t)}</a>`).join("")}</div>`:""}`}).join("");
+  document.getElementById("langs").innerHTML = LANGS.map((c,i)=>`<button lang="${c}" data-lang="${c}" aria-pressed="${i===L}" title="${LANG_NAME[c]}" aria-label="${LANG_NAME[c]}">${LANG_LABEL[c]}</button>`).join("");
+  document.getElementById("langs").setAttribute("aria-label",T("langLabel"));
+  burger.setAttribute("aria-label",T("menuOpen"));
+}
 const burger=document.getElementById("burger"), mobile=document.getElementById("mobile");
 burger.onclick=()=>{mobile.hidden=!mobile.hidden;burger.setAttribute("aria-expanded",!mobile.hidden)};
 mobile.addEventListener("click",e=>{if(e.target.closest("a")){mobile.hidden=true;burger.setAttribute("aria-expanded","false")}});
+document.getElementById("langs").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang,true)});
+
+/* ---------- static strings ---------- */
+function applyStatic(){
+  document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=T(el.dataset.t)});
+  document.querySelectorAll("[data-t-alt]").forEach(el=>el.alt=T(el.dataset.tAlt));
+  document.querySelectorAll("[data-t-ph]").forEach(el=>{el.placeholder=T(el.dataset.tPh);el.setAttribute("aria-label",T(el.dataset.tPh))});
+  document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T(el.dataset.tAria)));
+  document.querySelectorAll("[data-tags]").forEach(el=>{el.innerHTML=T(el.dataset.tags)[2].map(x=>`<span>${esc(x)}</span>`).join("")});
+  document.querySelectorAll(".s-num").forEach((el,i)=>el.textContent=`0${i+1} · ${T("slideTags")[i]}`);
+  document.getElementById("v-home").setAttribute("aria-label",UI.nav.home[L]);
+  document.getElementById("dots").setAttribute("aria-label",T("slide"));
+  [...sortSel.options].forEach((o,i)=>o.textContent=T("sort")[i]);
+  document.title=`Bassem Hachani · ${T("pEyebrow")}`;
+}
 
 /* ---------- deck ---------- */
 const track=document.getElementById("track"), slides=[...track.children], dots=document.getElementById("dots");
 let cur=0;
-dots.innerHTML = slides.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("");
-function go(i){cur=Math.max(0,Math.min(slides.length-1,i));track.style.transform=`translateX(${-100*cur}%)`;
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));track.style.transform=`translateX(${(isRtl()?100:-100)*cur}%)`;
   [...dots.children].forEach((d,j)=>d.setAttribute("aria-current",j===cur));
   document.getElementById("counter").textContent=`${cur+1} / ${slides.length}`;
   document.getElementById("prev").disabled=cur===0;document.getElementById("next").disabled=cur===slides.length-1;
@@ -629,54 +1006,66 @@ document.getElementById("prev").onclick=()=>go(cur-1);
 document.getElementById("next").onclick=()=>go(cur+1);
 track.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
 document.addEventListener("keydown",e=>{if(document.getElementById("v-home").hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault()} if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault()}});
+  const fwd=isRtl()?"ArrowLeft":"ArrowRight", back=isRtl()?"ArrowRight":"ArrowLeft";
+  if(e.key===fwd||e.key==="PageDown"){go(cur+1);e.preventDefault()} if(e.key===back||e.key==="PageUp"){go(cur-1);e.preventDefault()}});
 let sx=null;track.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-track.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
+track.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+((dx<0)!==isRtl()?1:-1));sx=null});
 document.getElementById("bars").innerHTML = Array.from({length:24},(_,i)=>`<i style="--h:${40+Math.round(55*Math.abs(Math.sin(i*1.7)))}%;--d:${(i%7)*-.23}s"></i>`).join("");
 document.getElementById("statWorks").textContent = WORK.length;
-const FEAT=[["nTpPZXjRWQo","Video highlight · Al Qatiba TV"],["mMstNNqO7vs","Video highlight · Al Qatiba TV"],["9dWPzUXUvcw","Music highlight · Chillout Studio Lab"]];
-document.getElementById("feat3").innerHTML = FEAT.map(([id,lab])=>{const w=byId[id];return `<a class="fcard" href="${yt(id)}" target="_blank" rel="noopener">${cover(w)}
-  <div class="info"><div class="eyebrow">${lab}</div><h3 dir="auto">${esc(w.t)}</h3><div class="fv"><b>${w.v.toLocaleString("en-US")}</b><span>views · ${w.len}</span></div></div></a>`}).join("");
-go(0);
+const FEAT=[["nTpPZXjRWQo","featVideo"],["mMstNNqO7vs","featVideo"],["9dWPzUXUvcw","featMusic"]];
+const MINI=["2010","2012","2015","2019","2023","2025"];
+function renderDeck(){
+  document.getElementById("heads").innerHTML = T("headline").map(x=>`<i>${esc(x)}</i>`).join("");
+  dots.innerHTML = slides.map((_,i)=>`<button aria-label="${esc(T("slide"))} ${i+1}"></button>`).join("");
+  document.getElementById("feat3").innerHTML = FEAT.map(([id,lab])=>{const w=byId[id];return `<a class="fcard" href="${yt(id)}" target="_blank" rel="noopener">${cover(w)}
+    <div class="info"><div class="eyebrow">${esc(T(lab))}</div><h3 dir="auto">${esc(w.t)}</h3><div class="fv"><b class="ltr">${w.v.toLocaleString("en-US")}</b><span>${T("views")} · <span class="ltr">${w.len}</span></span></div></div></a>`}).join("");
+  document.getElementById("channels").innerHTML = T("channels").map(x=>`<span>${esc(x)}</span>`).join("");
+  document.getElementById("miniTl").innerHTML = MINI.map((y,i)=>`<div><b>${y}</b><span>${esc(T("s6items")[i])}</span></div>`).join("");
+}
 
 /* ---------- portfolio ---------- */
 const filters=document.getElementById("filters"), grid=document.getElementById("grid"), q=document.getElementById("q"), sortSel=document.getElementById("sort");
 let pf="all";
 const inK=(w,k)=>k==="all"||w.cat===k||grpOf(w)===k;
-const chip=k=>`<button class="chip${CATS[k]?"":" top"}" data-k="${k}" aria-pressed="false">${CATS[k]?`<span class="dot" style="--c:${CATS[k].c}"></span>`:""}${k==="all"?"All work":GROUPS[k]||CATS[k].name}<span class="n">${WORK.filter(w=>inK(w,k)).length}</span></button>`;
-filters.innerHTML=`<div class="frow">${["all","video","music"].map(chip).join("")}</div>
- <div class="frow"><span class="flabel">Video</span>${catsOf("video").map(chip).join("")}</div>
- <div class="frow"><span class="flabel">Music</span>${catsOf("music").map(chip).join("")}</div>`;
+const chip=k=>`<button class="chip${CATS[k]?"":" top"}" data-k="${k}" aria-pressed="false">${CATS[k]?`<span class="dot" style="--c:${CATS[k].c}"></span>`:""}${esc(k==="all"?T("allWork"):UI.groups[k]?grpName(k):catName(k))}<span class="n">${WORK.filter(w=>inK(w,k)).length}</span></button>`;
+function renderFilters(){
+  filters.setAttribute("aria-label",T("pTitle"));
+  filters.innerHTML=`<div class="frow">${["all","video","music"].map(chip).join("")}</div>
+   <div class="frow"><span class="flabel">${UI.groupShort.video[L]}</span>${catsOf("video").map(chip).join("")}</div>
+   <div class="frow"><span class="flabel">${UI.groupShort.music[L]}</span>${catsOf("music").map(chip).join("")}</div>`;
+}
 function renderPortfolio(){
   const term=q.value.trim().toLowerCase();
-  let list=WORK.filter(w=>inK(w,pf)&&(!term||(w.t+" "+w.d).toLowerCase().includes(term)));
+  let list=WORK.filter(w=>inK(w,pf)&&(!term||(w.t+" "+w.d+" "+desc(w)).toLowerCase().includes(term)));
   const s=sortSel.value; list.sort((a,b)=>s==="views"?b.v-a.v:s==="new"?b.y-a.y||b.v-a.v:a.y-b.y||b.v-a.v);
-  grid.innerHTML=list.length?list.map(card).join(""):`<div class="empty">No productions match “${esc(q.value)}”. Try another word or category.</div>`;
-  document.getElementById("count").textContent=`${list.length} of ${WORK.length}`;
+  grid.innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(T("empty")).replace("{q}",esc(q.value))}</div>`;
+  document.getElementById("count").textContent=`${list.length} ${T("countOf")} ${WORK.length}`;
   filters.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===pf));
 }
 filters.onclick=e=>{const b=e.target.closest(".chip");if(b){location.hash=b.dataset.k==="all"?"portfolio":"portfolio-"+b.dataset.k}};
 q.oninput=renderPortfolio; sortSel.onchange=renderPortfolio;
 
 /* ---------- services / skills / career ---------- */
-document.getElementById("svcWrap").innerHTML = SERVICES.map(s=>`<div class="svc-group"><h2>${GROUPS[s.grp]}<span class="eyebrow">${s.items.length} services</span></h2><div class="svc-grid">
- ${s.items.map(i=>`<div class="svc" id="svc-${i.id}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICONS[i.ic]}</svg></div>
-   <h3>${i.t}</h3><p>${i.d}</p><ul>${i.li.map(x=>`<li>${x}</li>`).join("")}</ul><a class="see" href="#portfolio-${i.cat}">See examples →</a></div>`).join("")}</div></div>`).join("");
-document.getElementById("skills").innerHTML = SKILLS.map(b=>`<div class="skillbox"><h3>${b.t}</h3>${
-  b.bars?b.bars.map(([n,l,v])=>`<div class="lvl"><div class="row"><span>${n}</span><span>${l}</span></div><div class="meter"><i style="--w:${v}%"></i></div></div>`).join("")
-  :b.list?`<div class="certs">${b.list.map(([y,t,o])=>`<div><span class="cy">${y}</span><div><b>${t}</b><span>${o}</span></div></div>`).join("")}</div>`
-  :`<div class="pills">${b.pills.map(p=>`<span>${p}</span>`).join("")}</div>`}</div>`).join("");
-document.getElementById("tl").innerHTML = CAREER.map(c=>`<div class="tl-item"><div class="tl-year">${c.y}</div><div class="tl-body"><div class="tl-role">${c.r}</div><h3>${c.t}</h3><ul>${c.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <div class="works">${c.ids.filter(id=>byId[id]).map(id=>`<a href="${yt(id)}" target="_blank" rel="noopener">${esc(byId[id].t)}</a>`).join("")}</div></div></div>`).join("");
+function renderPages(){
+  document.getElementById("svcWrap").innerHTML = SERVICES.map(s=>`<div class="svc-group"><h2>${esc(grpName(s.grp))}<span class="eyebrow">${s.items.length} ${T("nServices")}</span></h2><div class="svc-grid">
+   ${s.items.map(i=>{const x=svcTxt(i.id);return `<div class="svc" id="svc-${i.id}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICONS[i.ic]}</svg></div>
+     <h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><ul>${x.li.map(y=>`<li>${esc(y)}</li>`).join("")}</ul><a class="see" href="#portfolio-${i.cat}">${T("seeExamples")}</a></div>`}).join("")}</div></div>`).join("");
+  document.getElementById("skills").innerHTML = SKILLS_TXT[L].map(b=>`<div class="skillbox"><h3>${esc(b.t)}</h3>${
+    b.bars?b.bars.map(([n,l,v])=>`<div class="lvl"><div class="row"><span>${esc(n)}</span><span>${esc(l)}</span></div><div class="meter"><i style="--w:${v}%"></i></div></div>`).join("")
+    :b.list?`<div class="certs">${b.list.map(([y,t,o])=>`<div><span class="cy">${y}</span><div><b>${esc(t)}</b><span>${esc(o)}</span></div></div>`).join("")}</div>`
+    :`<div class="pills">${b.pills.map(p=>`<span>${esc(p)}</span>`).join("")}</div>`}</div>`).join("");
+  document.getElementById("tl").innerHTML = CAREER_BASE.map((c,i)=>{const [r,t,li]=CAREER_TXT[L][i];return `<div class="tl-item"><div class="tl-year">${esc(c.y.replace("{now}",T("now")))}</div><div class="tl-body"><div class="tl-role">${esc(r)}</div><h3>${esc(t)}</h3><ul>${li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <div class="works">${c.ids.filter(id=>byId[id]).map(id=>`<a href="${yt(id)}" target="_blank" rel="noopener" dir="auto">${esc(byId[id].t)}</a>`).join("")}</div></div></div>`}).join("");
+}
 
 /* ---------- contact ---------- */
 document.getElementById("v-contact").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
   const out=b.closest(".ct").querySelector(".copied");
-  try{await navigator.clipboard.writeText(b.dataset.copy);out.textContent="Copied"}catch(err){const v=b.closest(".ct").querySelector(".val");const r=document.createRange();r.selectNodeContents(v);const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="Selected. Press Ctrl+C or ⌘C to copy"}
+  try{await navigator.clipboard.writeText(b.dataset.copy);out.textContent=T("copied")}catch(err){const v=b.closest(".ct").querySelector(".val");const r=document.createRange();r.selectNodeContents(v);const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent=T("selected")}
   setTimeout(()=>out.textContent="",2500)});
 
 /* ---------- router ---------- */
-const VIEWS=["home","portfolio","services","skills","career","contact"];
+const VIEWS=NAVK;
 function route(){
   const h=(location.hash||"#home").slice(1);
   let [view,...rest]=h.split("-"); const arg=rest.join("-");
@@ -684,10 +1073,30 @@ function route(){
   VIEWS.forEach(v=>document.getElementById("v-"+v).hidden=v!==view);
   document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===view));
   document.querySelector("footer").hidden = view==="home";
-  if(view==="portfolio"){pf=(CATS[arg]||GROUPS[arg])?arg:"all";renderPortfolio();window.scrollTo(0,0)}
+  if(view==="portfolio"){pf=(CATS[arg]||UI.groups[arg])?arg:"all";renderPortfolio();window.scrollTo(0,0)}
   else if(view==="services"&&arg){const el=document.getElementById("svc-"+arg);if(el){el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}}
   else window.scrollTo(0,0);
 }
-addEventListener("hashchange",route); route();
+addEventListener("hashchange",route);
+
+/* ---------- switch language ---------- */
+function setLang(code,save){
+  const i=LANGS.indexOf(code); if(i<0) return;
+  L=i;
+  const root=document.documentElement;
+  root.lang=code; root.dir=isRtl()?"rtl":"ltr";
+  if(save){try{localStorage.setItem("bh-lang",code)}catch(e){}}
+  track.style.transition="none";
+  renderNav(); applyStatic(); renderDeck(); renderFilters(); renderPages();
+  go(cur); void track.offsetWidth; track.style.transition="";
+  route();
+}
+(function initLang(){
+  let code=null;
+  try{code=new URLSearchParams(location.search).get("lang")}catch(e){}
+  if(!LANGS.includes(code)){try{code=localStorage.getItem("bh-lang")}catch(e){}}
+  if(!LANGS.includes(code)){const nav=(navigator.languages||[navigator.language||"en"]).map(x=>String(x).slice(0,2).toLowerCase());code=nav.find(x=>LANGS.includes(x))||"en"}
+  setLang(code,false);
+})();
 </script>
 
