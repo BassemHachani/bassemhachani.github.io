@@ -13,3 +13,7 @@ Plain static site for GitHub Pages (no build step, no framework):
 - `assets/cv/`: downloadable CV · `assets/img/`: portrait, social preview image, favicon
 
 To add a project: add a row to `RAW` in `assets/js/data.js` and its translated description to `DESC` in `assets/js/i18n.js`.
+
+## Updating content
+
+After editing `assets/js/data.js` or `assets/js/i18n.js`, run `node tools/prerender.mjs .` so the English career, client lists and about text are also written into `index.html` (for search engines and link previews).

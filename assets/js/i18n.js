@@ -265,7 +265,7 @@ window.CAREER_BASE = [
  {y:"2023 – 2025", ids:["FjxA03EBdbY","mK25Vm-X2jw","A6Anx8EEEc0"]},
  {y:"2023", ids:["_b-Yy45NvKM"]},
  {y:"2023", ids:["2ZL3jqjBbxk","9dWPzUXUvcw","lKywBacc6-U"]},
- {y:"2021", ids:["_sg6ML3NAmg"]},
+ {y:"2021 – 2022", ids:["_sg6ML3NAmg"]},
  {y:"2019 – 2021", ids:["uGiBMuhi4zw","8tcy97aIQjM"]},
  {y:"2015 – 2021", ids:["24w_z_xF3KA","Fw-zswEiCmk","7rFqG7FeQlE"]},
  {y:"2015 – 2017", ids:[]},
