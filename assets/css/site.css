@@ -274,3 +274,4 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 [dir="rtl"] .hero-name{font-size:17px}
 [dir="rtl"] .hero-role{font-size:14px}
 [dir="rtl"] .play-btn .tri::before{margin-left:5px}
+.ventures a{color:var(--accent);text-decoration:none}.ventures a:hover b{text-decoration:underline}
