@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chillout Prod · Istanbul media production studio</title>
+<meta name="description" content="Istanbul-based production studio: fixer and crew services in Türkiye, monthly brand content, and remote post-production with localization in Arabic, French, English and Turkish.">
+<meta property="og:title" content="Chillout Prod · Istanbul media production studio">
+<meta property="og:description" content="Fixer & crew in Türkiye, brand content retainers, and multilingual post-production.">
+<meta property="og:image" content="https://i.ytimg.com/vi/fl2-Au6ZMm4/maxresdefault.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090B'/%3E%3Cpath d='M16 14l26 18-26 18z' fill='%23F59E0B'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%2306B6D4' opacity='.85'/%3E%3Cpath d='M32 22l16 10-16 10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090B;--card:#121216;--card2:#17171C;--line:rgba(255,255,255,.08);--text:#F4F4F5;--muted:#A1A1AA;--amber:#F59E0B;--cyan:#06B6D4;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[dir=rtl] body{font-family:Cairo,Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+.logo b{font:700 17px/1 Fraunces,serif;letter-spacing:.2px;display:block}
+.logo small{font:600 10px/1.4 Inter,sans-serif;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 9px;font:600 12px Inter,sans-serif;cursor:pointer}
+.langs button.on{border-color:var(--amber);color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#111;font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+/* hero */
+.hero{position:relative;padding:96px 0 80px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 10%,rgba(245,158,11,.16),transparent 70%),radial-gradient(40% 50% at 5% 90%,rgba(6,182,212,.12),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 12px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font:700 clamp(36px,5.2vw,62px)/1.06 Fraunces,serif;margin:18px 0 20px;letter-spacing:-.5px}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:Cairo,sans-serif;letter-spacing:0}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{color:var(--muted);font-size:18px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.facts div b{display:block;font:700 26px Fraunces,serif;color:var(--text)}
+[dir=rtl] .facts div b{font-family:Cairo}
+.facts div span{font-size:13px;color:var(--muted)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaic img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.mosaic img:first-child{grid-column:span 2;aspect-ratio:16/8}
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{max-width:680px;margin-bottom:44px}
+h2{font:700 clamp(28px,3.6vw,42px)/1.15 Fraunces,serif;margin:12px 0 14px}
+.head p{color:var(--muted)}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .img{position:relative;aspect-ratio:16/9;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .img img{transform:scale(1.05)}
+.card .num{position:absolute;top:12px;inset-inline-start:12px;background:rgba(9,9,11,.8);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font:700 12px Inter;color:var(--amber)}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font:700 22px/1.25 Fraunces,serif}
+.card .for{font-size:13px;color:var(--cyan);font-weight:600}
+.card p{color:var(--muted);font-size:15px}
+.card ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+.card li{display:flex;gap:10px}
+.card li:before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:2px;background:var(--amber)}
+.card .model{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.card .model a{color:var(--amber);font-weight:700;white-space:nowrap}
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cap b{display:block;font-size:15px;margin-bottom:6px}
+.cap span{font-size:13.5px;color:var(--muted)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{position:relative;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),transparent)}
+.step:before{counter-increment:s;content:"0" counter(s);font:700 13px Inter;color:var(--cyan)}
+.step b{display:block;margin:10px 0 6px;font-size:16px}
+.step span{font-size:14px;color:var(--muted)}
+/* portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 15px;border-radius:999px;font:600 13.5px Inter,Cairo,sans-serif;cursor:pointer}
+.filters button.on{background:var(--amber);border-color:var(--amber);color:#111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;font:inherit;padding:0}
+.work .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.work .th img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .5s,opacity .3s}
+.work:hover .th img{transform:scale(1.05);opacity:1}
+.work .play{position:absolute;inset:0;display:grid;place-items:center}
+.work .play i{width:54px;height:54px;border-radius:50%;background:rgba(9,9,11,.7);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.work .play i:after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.work .len{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.75);font:600 12px Inter;padding:2px 7px;border-radius:6px}
+.work .meta{padding:16px 18px 20px}
+.work .cl{font:600 11.5px Inter,Cairo;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
+.work h3{font:600 17px/1.35 Inter,Cairo,sans-serif;margin:6px 0}
+.work p{font-size:14px;color:var(--muted)}
+.work .role{margin-top:10px;font-size:13px;color:var(--amber)}
+.note{margin-top:22px;font-size:13px;color:var(--muted)}
+/* clients */
+.brands{display:flex;flex-wrap:wrap;gap:10px}
+.brands span{border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--muted);font-weight:600;font-size:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:16px}
+.cbox a.row{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.cbox a.row:hover{border-color:var(--amber)}
+.cbox a.row span{color:var(--muted);font-weight:500;direction:ltr}
+.addr{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:100;padding:20px}
+.modal.open{display:grid}
+.modal .box{width:min(980px,100%)}
+.modal .vid{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.modal iframe{width:100%;height:100%;border:0}
+.modal .x{display:block;margin:0 0 10px auto;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:600 13px Inter}
+.modal .cap2{margin-top:12px;color:var(--muted);font-size:14px}
+@media(max-width:960px){.hero .wrap,.contact{grid-template-columns:1fr}.pk,.grid{grid-template-columns:1fr 1fr}.caps,.steps{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:620px){.pk,.grid,.caps,.steps{grid-template-columns:1fr}.hero{padding:60px 0}section{padding:64px 0}.mosaic{display:none}.langs button{padding:5px 7px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Chillout Prod">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10l30 22-30 22z" fill="#F59E0B"/><path d="M20 15l26 17-26 17z" fill="#06B6D4" opacity=".85"/><path d="M30 20l20 12-20 12z" fill="#fff"/></svg>
+   <span><b>Chillout</b><small>Prod · Istanbul</small></span>
+  </a>
+  <nav class="links">
+   <a href="#services" data-t="nav_services"></a>
+   <a href="#work" data-t="nav_work"></a>
+   <a href="#process" data-t="nav_process"></a>
+   <a href="#contact" data-t="nav_contact"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+   <button data-l="en">EN</button><button data-l="tr">TR</button><button data-l="ar">AR</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag" data-t="hero_tag"></span>
+   <h1 data-t="hero_h1" data-html></h1>
+   <p class="lead" data-t="hero_lead"></p>
+   <div class="cta">
+    <a class="btn" href="#contact" data-t="cta_quote"></a>
+    <a class="btn ghost" href="#work" data-t="cta_work"></a>
+   </div>
+   <div class="facts">
+    <div><b>15+</b><span data-t="f_years"></span></div>
+    <div><b>4</b><span data-t="f_langs"></span></div>
+    <div><b>TR · TN · LY</b><span data-t="f_markets"></span></div>
+   </div>
+  </div>
+  <div class="mosaic" aria-hidden="true">
+   <img src="https://i.ytimg.com/vi/fl2-Au6ZMm4/maxresdefault.jpg" alt="">
+   <img src="https://i.ytimg.com/vi/_b-Yy45NvKM/hqdefault.jpg" alt="">
+   <img src="https://i.ytimg.com/vi/XzBBP6LAfBM/hqdefault.jpg" alt="">
+  </div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <div class="head">
+   <span class="tag" data-t="svc_tag"></span>
+   <h2 data-t="svc_h2"></h2>
+   <p data-t="svc_p"></p>
+  </div>
+  <div class="pk" id="packages"></div>
+  <div class="caps" id="caps"></div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="wrap">
+  <div class="head">
+   <span class="tag" data-t="pr_tag"></span>
+   <h2 data-t="pr_h2"></h2>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="head">
+   <span class="tag" data-t="wk_tag"></span>
+   <h2 data-t="wk_h2"></h2>
+   <p data-t="wk_p"></p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-t="wk_note"></p>
+ </div>
+</section>
+
+<section id="clients">
+ <div class="wrap">
+  <div class="head">
+   <span class="tag" data-t="cl_tag"></span>
+   <h2 data-t="cl_h2"></h2>
+   <p data-t="cl_p"></p>
+  </div>
+  <div class="brands" id="brands"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap contact">
+  <div class="head">
+   <span class="tag" data-t="ct_tag"></span>
+   <h2 data-t="ct_h2"></h2>
+   <p data-t="ct_p"></p>
+   <div class="cta"><a class="btn" id="waBtn" target="_blank" rel="noopener" data-t="ct_wa"></a></div>
+  </div>
+  <div class="cbox">
+   <a class="row" href="mailto:chillouttravelinfo@gmail.com"><b data-t="c_email"></b><span>chillouttravelinfo@gmail.com</span></a>
+   <a class="row" href="https://wa.me/905825508279" target="_blank" rel="noopener"><b data-t="c_tr"></b><span>+90 582 550 82 79</span></a>
+   <a class="row" href="https://wa.me/21650699075" target="_blank" rel="noopener"><b data-t="c_tn"></b><span>+216 50 699 075</span></a>
+   <a class="row" href="tel:+902122690296"><b data-t="c_office"></b><span>+90 212 269 02 96</span></a>
+   <p class="addr">Sultan Selim Mah. Eski Büyükdere Cad. No: 61, Kağıthane, İstanbul, Türkiye</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr"></span> Chillout Prod · Chillout Seyahat ve Eğlence Hizmetleri Ltd. Şti.</span>
+  <a href="https://bassemhachani.github.io/" data-t="ft_founder"></a>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="box">
+  <button class="x" id="close">✕</button>
+  <div class="vid" id="vid"></div>
+  <p class="cap2" id="mcap"></p>
+ </div>
+</div>
+
+<script>
+/* ---------- Portfolio: real projects by the Chillout Prod team ---------- */
+const WORK=[
+ {id:"nTpPZXjRWQo",c:"broadcast",len:"2:59:34",client:"Al Qatiba TV",
+  t:{en:"Long-form interview with Safi Said",tr:"Safi Said ile uzun format röportaj",ar:"حوار مطوّل مع الصافي سعيد"},
+  d:{en:"Multi-camera studio interview, 750K+ views on YouTube.",tr:"Çok kameralı stüdyo röportajı, YouTube'da 750 bin+ izlenme.",ar:"حوار استوديو متعدد الكاميرات، أكثر من 750 ألف مشاهدة على يوتيوب."},
+  r:{en:"Production & post-production",tr:"Prodüksiyon ve post-prodüksiyon",ar:"إنتاج وما بعد الإنتاج"}},
+ {id:"mMstNNqO7vs",c:"broadcast",len:"1:05:58",client:"Al Qatiba TV",
+  t:{en:"Maahouch Podcast · Morisco Tunisia",tr:"Maahouch Podcast · Moriskolar ve Tunus",ar:"بودكاست ماهوش · تونس الموريسكيّة"},
+  d:{en:"Video podcast, episode 1. 120K+ views.",tr:"Video podcast, 1. bölüm. 120 bin+ izlenme.",ar:"بودكاست مرئي، الحلقة الأولى. أكثر من 120 ألف مشاهدة."},
+  r:{en:"Production & post-production",tr:"Prodüksiyon ve post-prodüksiyon",ar:"إنتاج وما بعد الإنتاج"}},
+ {id:"fl2-Au6ZMm4",c:"commercial",len:"11:19",client:"Porsche",
+  t:{en:"Porsche Cayenne launch night",tr:"Porsche Cayenne lansman gecesi",ar:"حفل إطلاق بورش كايين"},
+  d:{en:"Live event in Hammamet with Janet Jackson.",tr:"Hammamet'te Janet Jackson'lı canlı etkinlik.",ar:"حدث مباشر في الحمامات بمشاركة جانيت جاكسون."},
+  r:{en:"Director & vision mixer",tr:"Yönetmen ve görüntü rejisi",ar:"إخراج ومزج الصورة"}},
+ {id:"_b-Yy45NvKM",c:"documentary",len:"1:53",client:"Elhiwar Ettounsi TV",
+  t:{en:"Unités Spéciales",tr:"Unités Spéciales",ar:"الوحدات الخاصة"},
+  d:{en:"Documentary on Tunisia's police and army special units.",tr:"Tunus polis ve ordu özel birlikleri üzerine belgesel.",ar:"وثائقي عن الوحدات الخاصة للشرطة والجيش في تونس."},
+  r:{en:"Senior editor",tr:"Kıdemli kurgucu",ar:"مونتير رئيسي"}},
+ {id:"XzBBP6LAfBM",c:"documentary",len:"1:22",client:"Gaia Production",
+  t:{en:"Lost in Tunisia",tr:"Lost in Tunisia",ar:"Lost in Tunisia"},
+  d:{en:"Trailer for Elyes Baccar's doc-fiction.",tr:"Elyes Baccar'ın belgesel-kurmacası için fragman.",ar:"إعلان الفيلم الوثائقي الروائي لإلياس بكار."},
+  r:{en:"Trailer edit",tr:"Fragman kurgusu",ar:"مونتاج الإعلان"}},
+ {id:"Fw-zswEiCmk",c:"documentary",len:"40:29",client:"Libya",
+  t:{en:"Libya Independence",tr:"Libya'nın Bağımsızlığı",ar:"دولة الاستقلال"},
+  d:{en:"Historical documentary.",tr:"Tarih belgeseli.",ar:"فيلم وثائقي تاريخي."},
+  r:{en:"Post-production",tr:"Post-prodüksiyon",ar:"ما بعد الإنتاج"}},
+ {id:"FjxA03EBdbY",c:"promo",len:"0:44",client:"National Media Corporation, Libya",
+  t:{en:"NMC Tripoli Media Days",tr:"NMC Trablus Medya Günleri",ar:"أيام طرابلس الإعلامية"},
+  d:{en:"Event promo for Libya's national broadcaster.",tr:"Libya ulusal yayın kuruluşu için etkinlik tanıtımı.",ar:"برومو فعالية للمؤسسة الوطنية للإعلام الليبية."},
+  r:{en:"Promo production",tr:"Tanıtım prodüksiyonu",ar:"إنتاج البرومو"}},
+ {id:"mK25Vm-X2jw",c:"promo",len:"1:45",client:"National Media Corporation, Libya",
+  t:{en:"NMC Media Forum",tr:"NMC Medya Forumu",ar:"منتدى المؤسسة الوطنية للإعلام"},
+  d:{en:"Forum promo film.",tr:"Forum tanıtım filmi.",ar:"فيلم ترويجي للمنتدى."},
+  r:{en:"Promo production",tr:"Tanıtım prodüksiyonu",ar:"إنتاج البرومو"}},
+ {id:"uGiBMuhi4zw",c:"promo",len:"1:46",client:"Salam TV",
+  t:{en:"Edwi Liby",tr:"Edwi Liby",ar:"إدوي ليبي"},
+  d:{en:"TV programme promo.",tr:"TV programı tanıtımı.",ar:"برومو برنامج تلفزيوني."},
+  r:{en:"Promo edit & motion",tr:"Tanıtım kurgusu ve hareketli grafik",ar:"مونتاج البرومو والموشن"}},
+ {id:"_sg6ML3NAmg",c:"promo",len:"1:00",client:"Awareness campaign",
+  t:{en:"World Refugee Day",tr:"Dünya Mülteciler Günü",ar:"اليوم العالمي للاجئين"},
+  d:{en:"Social awareness spot.",tr:"Sosyal farkındalık filmi.",ar:"ومضة توعوية."},
+  r:{en:"Production & edit",tr:"Prodüksiyon ve kurgu",ar:"إنتاج ومونتاج"}},
+ {id:"hrDroUmjOEw",c:"commercial",len:"2:31",client:"Carrefour",
+  t:{en:"Chariot Magique",tr:"Chariot Magique",ar:"العربة السحرية"},
+  d:{en:"Retail campaign spot.",tr:"Perakende kampanya filmi.",ar:"ومضة حملة تجارية."},
+  r:{en:"Production",tr:"Prodüksiyon",ar:"إنتاج"}},
+ {id:"8j-41yyYC5E",c:"commercial",len:"1:08",client:"Alex Caizergues",
+  t:{en:"Kitesurf time-lapse, Tahiti",tr:"Kitesurf time-lapse, Tahiti",ar:"تايم لابس كايت سيرف، تاهيتي"},
+  d:{en:"Time-lapse test with the speed kitesurf champion.",tr:"Hız kitesurf şampiyonuyla time-lapse çalışması.",ar:"تجربة تايم لابس مع بطل الكايت سيرف."},
+  r:{en:"Camera",tr:"Kamera",ar:"تصوير"}},
+ {id:"Rlqzmb1XB0c",c:"music",len:"6:51",client:"Atlas Vision",
+  t:{en:"Nawel Kraiem · Ala Jalek",tr:"Nawel Kraiem · Ala Jalek",ar:"نوال كريم · على جالك"},
+  d:{en:"Official music video.",tr:"Resmi müzik videosu.",ar:"الكليب الرسمي."},
+  r:{en:"Senior editor",tr:"Kıdemli kurgucu",ar:"مونتير رئيسي"}},
+ {id:"sV7vpPQu2-A",c:"documentary",len:"27:49",client:"Sports",
+  t:{en:"World Cup Russia 2018",tr:"Dünya Kupası Rusya 2018",ar:"كأس العالم روسيا 2018"},
+  d:{en:"Documentary from the tournament.",tr:"Turnuvadan belgesel.",ar:"وثائقي من البطولة."},
+  r:{en:"Production & edit",tr:"Prodüksiyon ve kurgu",ar:"إنتاج ومونتاج"}}
+];
+const CATS=["all","broadcast","documentary","commercial","promo","music"];
+const BRANDS=["Al Qatiba TV","TRT World Forum","Atlas Vision","Elhiwar Ettounsi","National Media Corporation (Libya)","Salam TV","Porsche","Carrefour","Coca‑Cola","Orange","Ooredoo","KIA","L’Oréal","Michelin","UNESCO","African Development Bank"];
+
+/* ---------- Text ---------- */
+const T={
+en:{
+ nav_services:"Services",nav_work:"Portfolio",nav_process:"How we work",nav_contact:"Contact",
+ hero_tag:"Istanbul · Tunis · Remote",
+ hero_h1:"Your production partner <em>in Türkiye</em> and across the Arab world.",
+ hero_lead:"Crews, permits and locations in Istanbul. Monthly content for brands. Editing, motion and localization in Arabic, French, English and Turkish, all from one team.",
+ cta_quote:"Get a quote in 24h",cta_work:"See our work",
+ f_years:"years in TV & film",f_langs:"working languages",f_markets:"production markets",
+ svc_tag:"Services",svc_h2:"Three ways to work with us",
+ svc_p:"Pick the package that fits your project. Every quote is fixed and written before we start, with no surprise extras.",
+ pk:[
+  {img:"fl2-Au6ZMm4",h:"Istanbul fixer & crew",for:"For TV channels, documentary teams and agencies filming in Türkiye",
+   p:"We handle everything on the ground so your team arrives and shoots.",
+   li:["Local crew: camera, sound, lighting, drone","Filming permits and press accreditation","Location scouting and bookings","Arabic, French, English and Turkish interpreters","Transport, hotels and equipment rental"],m:"Per shooting day"},
+  {img:"mMstNNqO7vs",h:"Brand content pack",for:"For hotels, clinics, real estate and brands reaching Arab and international clients",
+   p:"A steady stream of short videos made for social media, shot and edited every month.",
+   li:["8 short videos a month (Reels, TikTok, Shorts)","Monthly shooting day in Istanbul","Scripts and captions in Arabic and English","Vertical and horizontal versions","Monthly performance report"],m:"Monthly retainer"},
+  {img:"_b-Yy45NvKM",h:"Remote post-production",for:"For producers, agencies and creators anywhere",
+   p:"Send your footage. We return a finished, localized film.",
+   li:["Editing for TV, documentary, podcast and social","Motion graphics and titles","Color grading and audio mix","Subtitles and AI voice localization (AR · FR · EN · TR)","Delivery in broadcast and social formats"],m:"Per project or per minute"}
+ ],
+ caps:[["Podcast & studio","Multi-camera recording, live switching and full episodes."],["Documentary","Research, interviews, archive and long-form editing."],["Events & live","Coverage, live vision mixing and same-day highlights."],["AI-assisted workflows","Faster edits, subtitling, voice and music with AI tools."]],
+ more:"Ask for a quote",
+ pr_tag:"How we work",pr_h2:"From brief to delivery in four steps",
+ steps:[["Brief","Tell us what you need on WhatsApp or by email. A short call if needed."],["Fixed quote","You get a written quote and timeline within 24 hours."],["Shoot & edit","We produce, with review rounds included in the price."],["Delivery","Final files in every format you need, ready to publish or broadcast."]],
+ wk_tag:"Portfolio",wk_h2:"Selected work",
+ wk_p:"Broadcast, documentary, commercials and promos from our team for channels and brands in Tunisia, Libya and Türkiye.",
+ wk_note:"Projects produced by founder Bassem Hachani and the Chillout Prod team. Click any project to watch.",
+ cats:{all:"All",broadcast:"TV & podcast",documentary:"Documentary",commercial:"Commercials & events",promo:"Promos & campaigns",music:"Music video"},
+ cl_tag:"Experience",cl_h2:"Channels and brands our team has worked with",
+ cl_p:"Over 15 years in television, documentary and advertising across Tunisia, Libya and Türkiye.",
+ ct_tag:"Contact",ct_h2:"Tell us about your project",
+ ct_p:"Send the dates, city and what you need to film or edit. We'll answer with a fixed quote within 24 hours.",
+ ct_wa:"Message us on WhatsApp",wa_msg:"Hello Chillout Prod, I'd like a quote for a project:",
+ c_email:"Email",c_tr:"WhatsApp Türkiye",c_tn:"WhatsApp Tunisia",c_office:"Istanbul office",
+ ft_founder:"Founder: Bassem Hachani →"
+},
+tr:{
+ nav_services:"Hizmetler",nav_work:"Portfolyo",nav_process:"Çalışma şeklimiz",nav_contact:"İletişim",
+ hero_tag:"İstanbul · Tunus · Uzaktan",
+ hero_h1:"<em>Türkiye'de</em> ve Arap dünyasında prodüksiyon ortağınız.",
+ hero_lead:"İstanbul'da ekip, izin ve mekân. Markalar için aylık içerik. Arapça, Fransızca, İngilizce ve Türkçe kurgu, hareketli grafik ve yerelleştirme. Hepsi tek ekipten.",
+ cta_quote:"24 saatte teklif alın",cta_work:"İşlerimizi görün",
+ f_years:"yıl TV ve film deneyimi",f_langs:"çalışma dili",f_markets:"prodüksiyon pazarı",
+ svc_tag:"Hizmetler",svc_h2:"Bizimle çalışmanın üç yolu",
+ svc_p:"Projenize uyan paketi seçin. Her teklif işe başlamadan önce yazılı ve sabittir, sürpriz ek ücret yoktur.",
+ pk:[
+  {img:"fl2-Au6ZMm4",h:"İstanbul fixer ve ekip",for:"Türkiye'de çekim yapan TV kanalları, belgesel ekipleri ve ajanslar için",
+   p:"Sahadaki her şeyi biz hallederiz; ekibiniz gelir ve çeker.",
+   li:["Yerel ekip: kamera, ses, ışık, drone","Çekim izinleri ve basın akreditasyonu","Mekân keşfi ve rezervasyon","Arapça, Fransızca, İngilizce ve Türkçe tercüman","Ulaşım, otel ve ekipman kiralama"],m:"Çekim günü başına"},
+  {img:"mMstNNqO7vs",h:"Marka içerik paketi",for:"Arap ve uluslararası müşterilere ulaşan otel, klinik, gayrimenkul ve markalar için",
+   p:"Her ay çekilip kurgulanan, sosyal medyaya özel kısa videolar.",
+   li:["Ayda 8 kısa video (Reels, TikTok, Shorts)","İstanbul'da aylık çekim günü","Arapça ve İngilizce senaryo ve altyazı","Dikey ve yatay versiyonlar","Aylık performans raporu"],m:"Aylık sözleşme"},
+  {img:"_b-Yy45NvKM",h:"Uzaktan post-prodüksiyon",for:"Her yerdeki yapımcılar, ajanslar ve içerik üreticileri için",
+   p:"Görüntülerinizi gönderin, size bitmiş ve yerelleştirilmiş bir film teslim edelim.",
+   li:["TV, belgesel, podcast ve sosyal medya kurgusu","Hareketli grafik ve jenerik","Renk düzenleme ve ses miksajı","Altyazı ve yapay zekâ ile seslendirme (AR · FR · EN · TR)","Yayın ve sosyal medya formatlarında teslim"],m:"Proje veya dakika başına"}
+ ],
+ caps:[["Podcast ve stüdyo","Çok kameralı kayıt, canlı reji ve tam bölümler."],["Belgesel","Araştırma, röportaj, arşiv ve uzun format kurgu."],["Etkinlik ve canlı yayın","Çekim, canlı reji ve aynı gün özet video."],["Yapay zekâ destekli iş akışı","Yapay zekâ ile daha hızlı kurgu, altyazı, ses ve müzik."]],
+ more:"Teklif isteyin",
+ pr_tag:"Çalışma şeklimiz",pr_h2:"Brief'ten teslimata dört adım",
+ steps:[["Brief","İhtiyacınızı WhatsApp veya e-posta ile iletin. Gerekirse kısa bir görüşme."],["Sabit teklif","24 saat içinde yazılı teklif ve takvim."],["Çekim ve kurgu","Fiyata dahil revizyon turlarıyla üretiyoruz."],["Teslimat","İhtiyacınız olan tüm formatlarda, yayına hazır dosyalar."]],
+ wk_tag:"Portfolyo",wk_h2:"Seçilmiş işler",
+ wk_p:"Ekibimizin Tunus, Libya ve Türkiye'deki kanallar ve markalar için yaptığı yayın, belgesel, reklam ve tanıtım işleri.",
+ wk_note:"Kurucu Bassem Hachani ve Chillout Prod ekibinin projeleri. İzlemek için bir projeye tıklayın.",
+ cats:{all:"Tümü",broadcast:"TV ve podcast",documentary:"Belgesel",commercial:"Reklam ve etkinlik",promo:"Tanıtım ve kampanya",music:"Müzik videosu"},
+ cl_tag:"Deneyim",cl_h2:"Ekibimizin çalıştığı kanallar ve markalar",
+ cl_p:"Tunus, Libya ve Türkiye'de televizyon, belgesel ve reklamcılıkta 15 yılı aşkın deneyim.",
+ ct_tag:"İletişim",ct_h2:"Projenizi anlatın",
+ ct_p:"Tarihleri, şehri ve çekmek ya da kurgulamak istediğinizi gönderin. 24 saat içinde sabit teklifle dönelim.",
+ ct_wa:"WhatsApp'tan yazın",wa_msg:"Merhaba Chillout Prod, bir proje için teklif almak istiyorum:",
+ c_email:"E-posta",c_tr:"WhatsApp Türkiye",c_tn:"WhatsApp Tunus",c_office:"İstanbul ofis",
+ ft_founder:"Kurucu: Bassem Hachani →"
+},
+ar:{
+ nav_services:"الخدمات",nav_work:"أعمالنا",nav_process:"طريقة العمل",nav_contact:"تواصل",
+ hero_tag:"إسطنبول · تونس · عن بُعد",
+ hero_h1:"شريكك في الإنتاج <em>في تركيا</em> وفي العالم العربي.",
+ hero_lead:"فرق تصوير وتصاريح ومواقع في إسطنبول. محتوى شهري للعلامات التجارية. مونتاج وموشن جرافيك وتعريب بالعربية والفرنسية والإنجليزية والتركية، كلّه من فريق واحد.",
+ cta_quote:"احصل على عرض سعر خلال 24 ساعة",cta_work:"شاهد أعمالنا",
+ f_years:"سنة في التلفزيون والسينما",f_langs:"لغات عمل",f_markets:"أسواق إنتاج",
+ svc_tag:"الخدمات",svc_h2:"ثلاث طرق للعمل معنا",
+ svc_p:"اختر الباقة التي تناسب مشروعك. كل عرض سعر ثابت ومكتوب قبل البدء، دون تكاليف إضافية مفاجئة.",
+ pk:[
+  {img:"fl2-Au6ZMm4",h:"فيكسر وفريق تصوير في إسطنبول",for:"للقنوات التلفزيونية وفرق الأفلام الوثائقية والوكالات التي تصوّر في تركيا",
+   p:"نتكفّل بكل شيء على الأرض، ويصل فريقك ليصوّر فقط.",
+   li:["فريق محلي: كاميرا، صوت، إضاءة، درون","تصاريح التصوير والاعتماد الصحفي","استكشاف المواقع وحجزها","مترجمون بالعربية والفرنسية والإنجليزية والتركية","النقل والفنادق وتأجير المعدات"],m:"حسب يوم التصوير"},
+  {img:"mMstNNqO7vs",h:"باقة محتوى العلامات التجارية",for:"للفنادق والعيادات والعقارات والعلامات التي تستهدف العملاء العرب والدوليين",
+   p:"فيديوهات قصيرة منتظمة لوسائل التواصل، تُصوَّر وتُمنتَج كل شهر.",
+   li:["8 فيديوهات قصيرة شهريًا (ريلز، تيك توك، شورتس)","يوم تصوير شهري في إسطنبول","نصوص وترجمات بالعربية والإنجليزية","نسخ عمودية وأفقية","تقرير أداء شهري"],m:"اشتراك شهري"},
+  {img:"_b-Yy45NvKM",h:"ما بعد الإنتاج عن بُعد",for:"للمنتجين والوكالات وصنّاع المحتوى في أي مكان",
+   p:"أرسل لنا موادك المصوّرة، ونسلّمك فيلمًا جاهزًا ومعرّبًا.",
+   li:["مونتاج للتلفزيون والوثائقي والبودكاست والسوشيال","موشن جرافيك وعناوين","تصحيح ألوان ومكساج صوت","ترجمة ودبلجة بالذكاء الاصطناعي (عربي · فرنسي · إنجليزي · تركي)","تسليم بصيغ البث ووسائل التواصل"],m:"حسب المشروع أو الدقيقة"}
+ ],
+ caps:[["بودكاست واستوديو","تسجيل متعدد الكاميرات وإخراج مباشر وحلقات كاملة."],["أفلام وثائقية","بحث ومقابلات وأرشيف ومونتاج طويل."],["فعاليات وبث مباشر","تغطية وإخراج مباشر وملخص في نفس اليوم."],["سير عمل بالذكاء الاصطناعي","مونتاج وترجمة وصوت وموسيقى أسرع بأدوات الذكاء الاصطناعي."]],
+ more:"اطلب عرض سعر",
+ pr_tag:"طريقة العمل",pr_h2:"من الفكرة إلى التسليم في أربع خطوات",
+ steps:[["الطلب","أخبرنا بما تحتاجه عبر واتساب أو البريد، مع مكالمة قصيرة عند الحاجة."],["عرض سعر ثابت","تصلك تسعيرة مكتوبة وجدول زمني خلال 24 ساعة."],["التصوير والمونتاج","ننتج العمل مع جولات مراجعة مشمولة في السعر."],["التسليم","ملفات نهائية بكل الصيغ، جاهزة للنشر أو البث."]],
+ wk_tag:"أعمالنا",wk_h2:"مختارات من أعمالنا",
+ wk_p:"برامج تلفزيونية ووثائقيات وإعلانات وبرومو أنجزها فريقنا لقنوات وعلامات في تونس وليبيا وتركيا.",
+ wk_note:"مشاريع أنجزها المؤسس باسم الحشاني وفريق Chillout Prod. اضغط على أي مشروع لمشاهدته.",
+ cats:{all:"الكل",broadcast:"تلفزيون وبودكاست",documentary:"وثائقي",commercial:"إعلانات وفعاليات",promo:"برومو وحملات",music:"فيديو كليب"},
+ cl_tag:"الخبرة",cl_h2:"قنوات وعلامات عمل معها فريقنا",
+ cl_p:"أكثر من 15 سنة في التلفزيون والوثائقي والإعلان في تونس وليبيا وتركيا.",
+ ct_tag:"تواصل",ct_h2:"حدّثنا عن مشروعك",
+ ct_p:"أرسل التواريخ والمدينة وما تريد تصويره أو منتجته، ونردّ بعرض سعر ثابت خلال 24 ساعة.",
+ ct_wa:"راسلنا على واتساب",wa_msg:"مرحبًا Chillout Prod، أريد عرض سعر لمشروع:",
+ c_email:"البريد",c_tr:"واتساب تركيا",c_tn:"واتساب تونس",c_office:"مكتب إسطنبول",
+ ft_founder:"المؤسس: باسم الحشاني ←"
+}};
+
+/* ---------- Render ---------- */
+let L="en",F="all";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+function render(){
+ const t=T[L];
+ document.documentElement.lang=L;
+ document.documentElement.dir=L==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t]; if(v==null)return; el.hasAttribute("data-html")?el.innerHTML=v:el.textContent=v});
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#waBtn").href="https://wa.me/905825508279?text="+encodeURIComponent(t.wa_msg);
+ $("#packages").innerHTML=t.pk.map((p,i)=>`<article class="card">
+  <div class="img"><img loading="lazy" src="https://i.ytimg.com/vi/${p.img}/hqdefault.jpg" alt=""><span class="num">0${i+1}</span></div>
+  <div class="body"><span class="for">${esc(p.for)}</span><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p>
+  <ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="model"><span>${esc(p.m)}</span><a href="#contact">${esc(t.more)} →</a></div></div></article>`).join("");
+ $("#caps").innerHTML=t.caps.map(([b,s])=>`<div class="cap"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+ $("#steps").innerHTML=t.steps.map(([b,s])=>`<div class="step"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+ $("#filters").innerHTML=CATS.map(c=>`<button data-c="${c}" class="${c===F?"on":""}">${esc(t.cats[c])}</button>`).join("");
+ $("#brands").innerHTML=BRANDS.map(b=>`<span>${esc(b)}</span>`).join("");
+ renderGrid();
+}
+function renderGrid(){
+ const t=T[L];
+ $("#grid").innerHTML=WORK.filter(w=>F==="all"||w.c===F).map(w=>`<button class="work" data-id="${w.id}">
+  <div class="th"><img loading="lazy" src="${thumb(w.id)}" alt=""><span class="play"><i></i></span><span class="len">${w.len}</span></div>
+  <div class="meta"><span class="cl">${esc(w.client)} · ${esc(t.cats[w.c])}</span><h3>${esc(w.t[L])}</h3><p>${esc(w.d[L])}</p><div class="role">${esc(w.r[L])}</div></div></button>`).join("");
+}
+document.addEventListener("click",e=>{
+ const lb=e.target.closest(".langs button"); if(lb){L=lb.dataset.l;try{localStorage.setItem("co_lang",L)}catch(_){ }history.replaceState(null,"","?lang="+L+location.hash);render();return}
+ const fb=e.target.closest("#filters button"); if(fb){F=fb.dataset.c;render();return}
+ const wk=e.target.closest(".work"); if(wk){const w=WORK.find(x=>x.id===wk.dataset.id);
+  $("#vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${w.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(w.t[L])}"></iframe>`;
+  $("#mcap").textContent=`${w.client} · ${w.t[L]} · ${w.r[L]}`;$("#modal").classList.add("open");return}
+ if(e.target.id==="close"||e.target.id==="modal"){$("#modal").classList.remove("open");$("#vid").innerHTML=""}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#modal").classList.remove("open");$("#vid").innerHTML=""}});
+const q=new URLSearchParams(location.search).get("lang");
+let saved=null;try{saved=localStorage.getItem("co_lang")}catch(_){}
+L=T[q]?q:T[saved]?saved:"en";
+$("#yr").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
